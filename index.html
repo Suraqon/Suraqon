@@ -3,450 +3,894 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SURAQON Command and Growth House</title>
+<title>SURAQON — Command & Growth House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #07090e;
-    --panel: #0e131d;
-    --card: #131a27;
-    --border: rgba(255,255,255,0.09);
-    --gold: #f5c98b;
-    --gold-dim: rgba(245,201,139,0.16);
+    --bg: #05070c;
+    --panel: #0e1420;
+    --card: #131b2b;
+    --card-hi: #182236;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-gold: rgba(243, 198, 134, 0.36);
+    --gold: #f3c686;
+    --gold-deep: #d89e54;
     --mint: #34d399;
-    --text: #f3f6fb;
-    --muted: #94a3b8;
+    --sky: #38bdf8;
+    --text: #f5f7fb;
+    --muted: #96a3b8;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: radial-gradient(circle at 20% 0%, #151e30 0%, var(--bg) 55%);
+    font-family: var(--sans);
+    background: radial-gradient(circle at 18% 0%, #162136 0%, var(--bg) 52%), var(--bg);
     color: var(--text);
-    min-height: 100vh;
+    line-height: 1.6;
     overflow-x: hidden;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 16px 80px; }
-  .topbar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 16px; border: 1px solid var(--border);
-    background: rgba(14,19,29,0.85); backdrop-filter: blur(12px);
-    border-radius: 16px; margin-bottom: 20px;
-  }
-  .brand { font-weight: 800; letter-spacing: 2px; font-size: 14px; color: var(--gold); }
-  .status { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
 
-  /* 3D Hero Stage */
-  .hero-stage { perspective: 1100px; margin-bottom: 22px; }
-  .hero-card {
-    background: linear-gradient(135deg, #121928 0%, #0b0f18 100%);
-    border: 1px solid var(--border); border-radius: 22px;
-    padding: 26px 22px; position: relative; overflow: hidden;
-    transform-style: preserve-3d; transition: transform 0.2s ease-out;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  .ambient-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .amb-orb {
+    position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.34;
+    animation: drift 14s ease-in-out infinite alternate;
   }
-  .orb {
-    position: absolute; border-radius: 50%; filter: blur(45px); pointer-events: none;
-    animation: floatOrb 7s ease-in-out infinite alternate;
+  .amb-1 { width: 440px; height: 440px; background: rgba(243,198,134,0.22); top: -110px; right: -80px; }
+  .amb-2 { width: 390px; height: 390px; background: rgba(52,211,153,0.14); bottom: 8%; left: -100px; animation-delay: 3s; }
+  .amb-3 { width: 320px; height: 320px; background: rgba(56,189,248,0.12); top: 46%; right: 6%; animation-delay: 6s; }
+  @keyframes drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(35px, -30px, 40px) scale(1.12); }
   }
-  .orb-1 { width: 220px; height: 220px; background: rgba(245,201,139,0.16); top: -60px; right: -40px; }
-  .orb-2 { width: 180px; height: 180px; background: rgba(52,211,153,0.12); bottom: -50px; left: -30px; animation-delay: 2s; }
-  @keyframes floatOrb { to { transform: translate3d(18px, -18px, 30px) scale(1.08); } }
 
-  .hero-tag { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-  .hero-title { font-size: clamp(22px, 4vw, 34px); font-weight: 800; line-height: 1.18; margin-bottom: 10px; }
-  .hero-sub { font-size: 14px; color: var(--muted); max-width: 620px; line-height: 1.55; }
+  .container { position: relative; z-index: 1; max-width: 1260px; margin: 0 auto; padding: 0 22px; }
 
-  /* Sector Selector Pills */
-  .pills {
-    display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 14px;
-    scrollbar-width: none; margin-bottom: 16px;
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(5, 7, 12, 0.84); backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
   }
-  .pills::-webkit-scrollbar { display: none; }
-  .pill {
-    flex: 0 0 auto; display: flex; align-items: center; gap: 9px;
-    padding: 11px 16px; border-radius: 14px; border: 1px solid var(--border);
-    background: var(--panel); color: var(--text); cursor: pointer;
-    font-size: 13px; font-weight: 600; transition: all 0.25s ease;
+  .nav-inner {
+    max-width: 1260px; margin: 0 auto; padding: 16px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .pill span.num {
-    font-size: 11px; padding: 3px 7px; border-radius: 7px;
+  .logo-wrap { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+    color: #0b0d12; font-weight: 800; font-size: 16px; display: grid; place-items: center;
+    box-shadow: 0 8px 24px rgba(243,198,134,0.3);
+  }
+  .logo-text { font-weight: 800; letter-spacing: 2.5px; font-size: 15px; color: var(--text); }
+  .logo-sub { font-size: 11px; color: var(--gold); letter-spacing: 1.2px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 600; transition: 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  @media (max-width: 840px) { .nav-links { display: none; } }
+
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 99px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; color: var(--text);
+  }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+
+  .hero { padding: 54px 0 44px; }
+  .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: center; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 99px;
+    background: rgba(243,198,134,0.1); border: 1px solid var(--border-gold);
+    color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 5.6vw, 68px);
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.5px;
+    margin-bottom: 18px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p.lead { font-size: 16.5px; color: var(--muted); max-width: 580px; margin-bottom: 28px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .btn-gold {
+    padding: 15px 26px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+    color: #0b0e14; font-weight: 800; font-size: 14.5px; cursor: pointer;
+    box-shadow: 0 14px 34px rgba(243,198,134,0.28); transition: 0.25s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .btn-outline {
+    padding: 15px 24px; border-radius: 14px;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+    color: var(--text); font-weight: 700; font-size: 14.5px; cursor: pointer;
+    transition: 0.25s; text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .stage-3d { perspective: 1200px; }
+  .monolith {
+    background: linear-gradient(155deg, #141e30 0%, #0a0e17 100%);
+    border: 1px solid var(--border-gold); border-radius: 26px;
+    padding: 28px; position: relative; transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .mono-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .mono-label { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .mono-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  .mono-kpi {
+    background: rgba(255,255,255,0.035); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; transform: translateZ(22px);
+  }
+  .mono-kpi small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .mono-kpi strong { font-size: 22px; font-weight: 800; color: var(--text); }
+  .mono-kpi span { display: block; font-size: 11.5px; color: var(--mint); margin-top: 3px; font-weight: 600; }
+  .mono-bar {
+    background: rgba(243,198,134,0.09); border: 1px solid var(--border-gold);
+    border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+
+  .section-block { padding: 54px 0; border-top: 1px solid var(--border); }
+  .sec-intro { max-width: 740px; margin-bottom: 28px; }
+  .sec-intro .kicker { font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+  .sec-intro h2 { font-family: var(--serif); font-size: clamp(34px, 4.4vw, 50px); line-height: 1.1; margin-bottom: 10px; }
+  .sec-intro p { color: var(--muted); font-size: 15.5px; }
+
+  .sector-rail {
+    display: flex; gap: 12px; overflow-x: auto; padding: 8px 2px 18px;
+    scrollbar-width: thin; margin-bottom: 24px;
+  }
+  .sector-btn {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 12px;
+    padding: 14px 20px; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--sans); font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.25s ease;
+  }
+  .sector-btn .num-tag {
+    font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px;
     background: rgba(255,255,255,0.06); color: var(--gold);
   }
-  .pill.active {
-    background: var(--gold); color: #111318; border-color: var(--gold);
-    transform: translateY(-2px); box-shadow: 0 10px 25px rgba(245,201,139,0.28);
+  .sector-btn:hover { border-color: var(--border-gold); transform: translateY(-2px); }
+  .sector-btn.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+    color: #0b0e14; border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(243,198,134,0.3);
   }
-  .pill.active span.num { background: #111318; color: var(--gold); }
+  .sector-btn.active .num-tag { background: #0b0e14; color: var(--gold); }
 
-  /* Main Console Grid */
-  .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
-  @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
+  /* VVIP Interactive Console Shell */
+  .console-shell {
+    background: var(--panel); border: 1px solid var(--border-gold);
+    border-radius: 28px; overflow: hidden;
+    box-shadow: 0 34px 90px rgba(0,0,0,0.72);
+  }
+  .console-chrome {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 15px 22px; background: #090d16; border-bottom: 1px solid var(--border);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots span { width: 11px; height: 11px; border-radius: 50%; }
+  .dots span:nth-child(1) { background: #ef4444; }
+  .dots span:nth-child(2) { background: #f59e0b; }
+  .dots span:nth-child(3) { background: #10b981; }
+  .chrome-url {
+    font-size: 12.5px; color: var(--text); font-family: monospace;
+    background: rgba(255,255,255,0.04); padding: 5px 14px; border-radius: 99px;
+    border: 1px solid var(--border);
+  }
 
-  .console-box {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 22px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  .console-main { display: grid; grid-template-columns: 1fr 1.08fr; }
+  @media (max-width: 980px) { .console-main { grid-template-columns: 1fr; } }
+
+  .visual-stage {
+    position: relative; min-height: 520px; background: #080b12; overflow: hidden;
+    perspective: 1000px;
   }
-  .visual-wrap {
-    position: relative; height: 270px; overflow: hidden; background: #0a0e17;
-    perspective: 900px;
-  }
-  .visual-wrap img {
+  .visual-stage img {
     width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 0.6s ease, opacity 0.35s ease;
+    transition: transform 0.7s ease;
   }
-  .visual-wrap:hover img { transform: scale(1.04); }
-  .visual-overlay {
+  .visual-stage:hover img { transform: scale(1.04); }
+  .stage-gradient {
     position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(7,9,14,0.95) 8%, rgba(7,9,14,0.2) 60%, transparent 100%);
-    display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+    background: linear-gradient(to top, rgba(5,7,12,0.97) 12%, rgba(5,7,12,0.3) 56%, rgba(5,7,12,0.22) 100%);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 26px;
   }
-  .badge-3d {
-    position: absolute; top: 14px; left: 14px;
-    background: rgba(7,9,14,0.75); backdrop-filter: blur(8px);
-    border: 1px solid rgba(245,201,139,0.35); color: var(--gold);
-    padding: 6px 12px; border-radius: 99px; font-size: 11px; font-weight: 700;
+  .stage-pill {
+    align-self: flex-start;
+    background: rgba(5,7,12,0.82); backdrop-filter: blur(10px);
+    border: 1px solid var(--border-gold); color: var(--gold);
+    padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 700;
   }
+  .stage-copy .cat { font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+  .stage-copy h3 {
+    font-family: var(--serif); font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.12; color: #fff; margin-bottom: 10px;
+  }
+  .stage-copy p { font-size: 14.5px; color: #cbd5e1; max-width: 500px; }
 
-  /* Dynamic Sector 3D FX Layer */
-  .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .fx-grid {
-    position: absolute; inset: -30%;
-    background-image: linear-gradient(rgba(245,201,139,0.14) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(245,201,139,0.14) 1px, transparent 1px);
-    background-size: 34px 34px;
-    transform: rotateX(58deg) translateY(20px);
-    animation: gridMove 8s linear infinite;
+  .fx-wrap { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .fx-arch-grid {
+    position: absolute; inset: -35%;
+    background-image: linear-gradient(rgba(243,198,134,0.18) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(243,198,134,0.18) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: rotateX(60deg) translateY(30px);
+    animation: archFlow 9s linear infinite;
   }
-  @keyframes gridMove { from { background-position: 0 0; } to { background-position: 0 68px; } }
-  .fx-pulse {
-    position: absolute; top: 50%; left: 50%; width: 150px; height: 150px;
-    margin: -75px 0 0 -75px; border-radius: 50%;
-    border: 2px solid rgba(52,211,153,0.45);
-    animation: pulseRing 3s ease-out infinite;
+  @keyframes archFlow { from { background-position: 0 0; } to { background-position: 0 80px; } }
+  .fx-radar {
+    position: absolute; top: 42%; left: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px;
+    border-radius: 50%; border: 2px solid rgba(52,211,153,0.48);
+    animation: radarWave 3.2s ease-out infinite;
   }
-  @keyframes pulseRing {
-    0% { transform: scale(0.4); opacity: 0.9; }
-    100% { transform: scale(1.9); opacity: 0; }
-  }
-  .fx-scan {
-    position: absolute; left: 0; right: 0; height: 2px;
+  @keyframes radarWave { 0% { transform: scale(0.35); opacity: 0.95; } 100% { transform: scale(1.9); opacity: 0; } }
+  .fx-beam {
+    position: absolute; left: 0; right: 0; height: 3px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    box-shadow: 0 0 14px var(--gold);
-    animation: scanLine 3.6s ease-in-out infinite;
+    box-shadow: 0 0 18px var(--gold);
+    animation: beamSweep 3.8s ease-in-out infinite;
   }
-  @keyframes scanLine { 0%, 100% { top: 12%; } 50% { top: 86%; } }
-
-  .sec-head { font-size: 11px; letter-spacing: 1.4px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
-  .sec-headline { font-size: 20px; font-weight: 800; line-height: 1.25; }
-
-  .body-pad { padding: 18px 20px 22px; }
-  .sec-desc { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
-
-  /* Tabs */
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-  .tab-btn {
-    padding: 10px 8px; border-radius: 12px; border: 1px solid var(--border);
-    background: var(--card); color: var(--muted); font-size: 12px; font-weight: 700;
-    cursor: pointer; transition: 0.2s;
+  @keyframes beamSweep { 0%, 100% { top: 14%; } 50% { top: 84%; } }
+  .fx-orbit {
+    position: absolute; top: 38%; left: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px;
+    border: 1.5px dashed rgba(243,198,134,0.44); border-radius: 50%;
+    animation: spinOrbit 14s linear infinite;
   }
-  .tab-btn.active { background: var(--gold); color: #111318; border-color: var(--gold); }
+  @keyframes spinOrbit { to { transform: rotate(360deg); } }
 
-  /* Ledger Table */
-  .ledger {
+  /* VVIP Right Software Cockpit */
+  .screen-panel { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: #0c121e; }
+  .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sub-tab {
+    padding: 12px 10px; border-radius: 13px;
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px;
+    color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s;
   }
-  .row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px;
+  .sub-tab.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+    color: #0b0e14; border-color: var(--gold);
+    box-shadow: 0 8px 20px rgba(243,198,134,0.22);
   }
-  .row:last-child { border-bottom: none; }
-  .tag-ok { color: var(--mint); font-weight: 700; font-size: 12px; }
-  .tag-warn { color: var(--gold); font-weight: 700; font-size: 12px; }
 
-  /* Right Side Estimator & Brief */
-  .side-card {
+  /* Live Software OS Window Inside Your Screen */
+  .os-window {
+    background: linear-gradient(180deg, #121a2a 0%, #0d1320 100%);
+    border: 1px solid rgba(243,198,134,0.26);
+    border-radius: 20px; padding: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 40px rgba(0,0,0,0.45);
+  }
+  .os-header {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .os-title { font-size: 13px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .os-live-badge {
+    font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+    background: rgba(52,211,153,0.16); color: var(--mint); border: 1px solid rgba(52,211,153,0.35);
+  }
+
+  /* 4-Card KPI Strip Inside Software Screen */
+  .os-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .os-kpis { grid-template-columns: repeat(2, 1fr); } }
+  .os-kpi {
+    background: rgba(255,255,255,0.035); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px;
+  }
+  .os-kpi span { display: block; font-size: 10.5px; color: var(--muted); }
+  .os-kpi strong { display: block; font-size: 15px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+
+  /* Animated Bar Chart Strip */
+  .os-chart-box {
+    background: rgba(5,8,14,0.55); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
+  }
+  .os-chart-top { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+  .bars { display: flex; align-items: flex-end; gap: 7px; height: 48px; }
+  .bar-col {
+    flex: 1; border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, var(--gold), rgba(243,198,134,0.22));
+    transition: height 0.5s ease;
+  }
+  .bar-col.hi { background: linear-gradient(180deg, var(--mint), rgba(52,211,153,0.25)); }
+
+  /* Live Transaction / Action Feed */
+  .ledger-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 12px; margin-bottom: 7px;
+    background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+  .ledger-row:last-child { margin-bottom: 0; }
+  .ledger-row small { display: block; font-size: 11.5px; color: var(--muted); }
+  .badge-ok { padding: 4px 10px; border-radius: 99px; background: rgba(52,211,153,0.14); color: var(--mint); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .badge-gold { padding: 4px 10px; border-radius: 99px; background: rgba(243,198,134,0.14); color: var(--gold); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+
+  /* Interactive Quick-Action Bar Inside Screen */
+  .os-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .os-act-btn {
+    padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border-gold);
+    background: rgba(243,198,134,0.1); color: var(--gold);
+    font-size: 11.5px; font-weight: 700; cursor: pointer; transition: 0.2s;
+  }
+  .os-act-btn:hover { background: var(--gold); color: #0b0e14; }
+  .os-sim-msg {
+    display: none; margin-top: 8px; font-size: 12px; color: var(--mint);
+    background: rgba(52,211,153,0.12); padding: 7px 11px; border-radius: 9px;
+  }
+
+  .lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 900px) { .lower-grid { grid-template-columns: 1fr; } }
+  .panel-box {
     background: var(--panel); border: 1px solid var(--border);
-    border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 16px;
+    border-radius: 24px; padding: 28px;
   }
-  .est-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-  .est-val { font-size: 26px; font-weight: 800; color: var(--gold); margin: 6px 0; }
-  input[type=range] { width: 100%; accent-color: var(--gold); cursor: pointer; margin: 8px 0; }
-  .btn-primary {
-    width: 100%; padding: 13px; border-radius: 14px; border: none;
-    background: var(--gold); color: #111318; font-weight: 800; font-size: 14px;
-    cursor: pointer; transition: 0.2s;
+  .big-num { font-family: var(--serif); font-size: 42px; font-weight: 700; color: var(--gold); margin: 8px 0; }
+  input[type=range] { width: 100%; accent-color: var(--gold); margin: 14px 0; cursor: pointer; }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .pillars { grid-template-columns: 1fr; } }
+  .pillar-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 22px; padding: 24px;
   }
-  .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
-  .btn-ghost {
-    width: 100%; padding: 11px; border-radius: 14px; border: 1px solid var(--border);
-    background: transparent; color: var(--text); font-weight: 700; font-size: 13px;
-    cursor: pointer;
+  .pillar-card h4 { font-family: var(--serif); font-size: 24px; margin: 10px 0 8px; color: var(--gold); }
+  .pillar-card p { font-size: 14px; color: var(--muted); }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+  .inp {
+    width: 100%; padding: 13px 15px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--sans); font-size: 14px;
   }
-  .brief-msg {
-    display: none; font-size: 12.5px; color: var(--mint);
-    background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3);
-    padding: 10px 12px; border-radius: 12px;
+  .dispatch-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .toast {
+    display: none; margin-top: 14px; padding: 13px 16px; border-radius: 14px;
+    background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35);
+    color: var(--mint); font-size: 13.5px; font-weight: 600;
+  }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 34px 0 60px; margin-top: 40px;
+    color: var(--muted); font-size: 13.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <div class="brand">SURAQON</div>
-    <div class="status"><span class="dot"></span><span>Interactive Owner Console</span></div>
-  </div>
-
-  <div class="hero-stage">
-    <div class="hero-card" id="heroCard">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="hero-tag">Command and Growth House</div>
-      <div class="hero-title">Custom Executive Systems Built For Control</div>
-      <div class="hero-sub">Select any sector below to preview live dashboards, automated ledgers, and visual environments designed for daily operations.</div>
-    </div>
-  </div>
-
-  <div class="pills" id="pillBar"></div>
-
-  <div class="grid">
-    <div class="console-box">
-      <div class="visual-wrap">
-        <img id="secImg" alt="Sector Preview">
-        <div class="fx-layer" id="fxLayer"></div>
-        <div class="badge-3d" id="secBadge">01 Real Estate Console</div>
-        <div class="visual-overlay">
-          <div class="sec-head" id="secCat">REAL ESTATE AND BUILDERS</div>
-          <div class="sec-headline" id="secTitle">Every plot, installment, and file under live command</div>
-        </div>
-      </div>
-
-      <div class="body-pad">
-        <div class="sec-desc" id="secDesc">Automated installment schedules, booking ledgers, and instant buyer receipts without spreadsheet errors.</div>
-        <div class="tabs">
-          <button class="tab-btn active" onclick="setTab('screen', this)">Your screen</button>
-          <button class="tab-btn" onclick="setTab('build', this)">What we build</button>
-          <button class="tab-btn" onclick="setTab('help', this)">How it helps</button>
-        </div>
-        <div class="ledger" id="tabContent"></div>
-      </div>
-    </div>
-
-    <div class="side-card">
-      <div class="est-box">
-        <div class="sec-head">Leakage Estimator</div>
-        <div style="font-size:13px;color:var(--muted);">Monthly operational volume</div>
-        <div class="est-val" id="estDisplay">PKR 2,500,000</div>
-        <input type="range" min="5" max="100" value="25" id="volRange" oninput="updateEst(this.value)">
-        <div style="font-size:12.5px;color:var(--mint);" id="estSave">Estimated monthly recovery PKR 225,000</div>
-      </div>
-
-      <div class="est-box">
-        <div class="sec-head">Direct Dispatch</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">Send selected sector brief directly to SURAQON desk</div>
-        <button class="btn-primary" style="margin-bottom:8px;" onclick="sendBrief('WhatsApp')">Send WhatsApp Brief</button>
-        <button class="btn-ghost" onclick="sendBrief('Email')">Send Email Brief</button>
-        <div class="brief-msg" id="briefNotice" style="margin-top:10px;"></div>
-      </div>
-    </div>
-  </div>
+<div class="ambient-bg">
+  <div class="amb-orb amb-1"></div>
+  <div class="amb-orb amb-2"></div>
+  <div class="amb-orb amb-3"></div>
 </div>
 
+<header>
+  <div class="nav-inner">
+    <div class="logo-wrap">
+      <div class="logo-mark">S</div>
+      <div>
+        <div class="logo-text">SURAQON</div>
+        <div class="logo-sub">Command and Growth House</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#console">Live Consoles</a>
+      <a href="#estimator">Leakage Estimator</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#brief">Start Brief</a>
+    </nav>
+    <div class="live-pill"><span class="pulse-dot"></span><span>Interactive Owner Console</span></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Bespoke Operational Software</div>
+        <h1>Every branch, ledger, and booking under <em>live command</em>.</h1>
+        <p class="lead">We engineer tailored owner consoles, POS engines, and automated financial ledgers built around how your business actually operates on the ground.</p>
+        <div class="hero-actions">
+          <a href="#console" class="btn-gold">Explore 01 to 09 Consoles</a>
+          <a href="#brief" class="btn-outline">Dispatch Project Brief</a>
+        </div>
+      </div>
+
+      <div class="stage-3d">
+        <div class="monolith" id="heroMonolith">
+          <div class="mono-top">
+            <span class="mono-label">Executive Telemetry</span>
+            <span class="badge-ok">All 9 Verticals Live</span>
+          </div>
+          <div class="mono-kpi-grid">
+            <div class="mono-kpi">
+              <small>Cash Leakage Blocked</small>
+              <strong>99.4%</strong>
+              <span>Automated Reconciliation</span>
+            </div>
+            <div class="mono-kpi">
+              <small>Checkout & Ledger Speed</small>
+              <strong>0.4 sec</strong>
+              <span>Zero Spreadsheet Lag</span>
+            </div>
+            <div class="mono-kpi">
+              <small>Owner Visibility</small>
+              <strong>24 / 7</strong>
+              <span>Mobile & Desktop Ready</span>
+            </div>
+            <div class="mono-kpi">
+              <small>Custom Architecture</small>
+              <strong>100%</strong>
+              <span>Built To Your Workflow</span>
+            </div>
+          </div>
+          <div class="mono-bar">
+            <span>Active Preview Mode</span>
+            <strong style="color:var(--gold);">Select Any Industry Below</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="console">
+    <div class="sec-intro">
+      <div class="kicker">Interactive Industry Showcase</div>
+      <h2>Select your sector to inspect your live screen</h2>
+      <p>Switch across all 9 industries below to experience the exact VVIP software console, live telemetry, and automated workflow we build for your business.</p>
+    </div>
+
+    <div class="sector-rail" id="sectorRail"></div>
+
+    <div class="console-shell">
+      <div class="console-chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="chrome-url" id="chromeUrl">command.suraqon.app/real-estate</div>
+        <div style="font-size:12px;color:var(--gold);font-weight:800;" id="chromeNum">01 / 09</div>
+      </div>
+
+      <div class="console-main">
+        <div class="visual-stage">
+          <img id="stageImg" alt="Industry Environment">
+          <div class="fx-wrap" id="fxWrap"></div>
+          <div class="stage-gradient">
+            <div class="stage-pill" id="stagePill">01 · Real Estate Console</div>
+            <div class="stage-copy">
+              <div class="cat" id="stageCat">REAL ESTATE & BUILDERS</div>
+              <h3 id="stageTitle">Every plot, installment, and file under live command.</h3>
+              <p id="stageDesc">Property installment ledgers, transfer logs, and automated due alerts in one clean screen.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-panel">
+          <div>
+            <div class="sub-tabs">
+              <button class="sub-tab active" onclick="switchTab('screen', this)">Your screen</button>
+              <button class="sub-tab" onclick="switchTab('build', this)">What we build</button>
+              <button class="sub-tab" onclick="switchTab('helps', this)">How it helps</button>
+            </div>
+
+            <div class="os-window" style="margin-top:14px;">
+              <div class="os-header">
+                <div class="os-title" id="osHeading">SURAQON OS — Executive Property Desk</div>
+                <span class="os-live-badge" id="osBadge">LIVE SYNC</span>
+              </div>
+
+              <div class="os-kpis" id="osKpis"></div>
+
+              <div class="os-chart-box">
+                <div class="os-chart-top">
+                  <span id="chartLabel">7-Day Collection & Recovery Velocity</span>
+                  <strong style="color:var(--mint);" id="chartTrend">+24.8% vs Last Week</strong>
+                </div>
+                <div class="bars" id="osBars"></div>
+              </div>
+
+              <div id="ledgerRows"></div>
+
+              <div class="os-actions" id="osActions"></div>
+              <div class="os-sim-msg" id="osSimMsg"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px;">
+            <span style="font-size:13px;color:var(--muted);" id="footerSectorLabel">01 · Real Estate & Builders</span>
+            <a href="#brief" class="btn-gold" style="padding:11px 18px;font-size:13px;">Build This For Me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="estimator">
+    <div class="lower-grid">
+      <div class="panel-box">
+        <div class="kicker" style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Revenue Leakage Estimator</div>
+        <h3 style="font-family:var(--serif);font-size:32px;margin-top:6px;">Calculate monthly recovery</h3>
+        <p style="font-size:14px;color:var(--muted);margin-top:6px;">Slide your approximate monthly turnover to see how much unbilled stock, missed installments, and manual errors cost.</p>
+        <div class="big-num" id="volText">PKR 3,500,000</div>
+        <input type="range" min="5" max="150" value="35" oninput="calcLeak(this.value)">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--border-gold);">
+          <span style="font-size:13.5px;color:var(--muted);">Estimated Annual Savings</span>
+          <strong style="font-size:18px;color:var(--mint);" id="saveText">PKR 3,780,000 / yr</strong>
+        </div>
+      </div>
+
+      <div class="panel-box" id="brief">
+        <div class="kicker" style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Direct Command Dispatch</div>
+        <h3 style="font-family:var(--serif);font-size:32px;margin-top:6px;">Request your custom build</h3>
+        <p style="font-size:14px;color:var(--muted);margin:6px 0 16px;">Lock in your selected vertical and send a direct brief to our engineering desk.</p>
+        <div class="field-row">
+          <input class="inp" id="ownerName" placeholder="Your Name or Company">
+          <input class="inp" id="ownerCity" placeholder="City (e.g. Karachi, Lahore)">
+        </div>
+        <input class="inp" id="selectedVerticalInput" readonly style="color:var(--gold);font-weight:700;">
+        <div class="dispatch-btns">
+          <button class="btn-gold" style="justify-content:center;" onclick="dispatchBrief('WhatsApp')">Send via WhatsApp</button>
+          <button class="btn-outline" onclick="dispatchBrief('Email')">Send via Email</button>
+        </div>
+        <div class="toast" id="toastBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="architecture">
+    <div class="sec-intro">
+      <div class="kicker">Why SURAQON</div>
+      <h2>Built for owners who demand clarity</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar-card">
+        <span class="badge-gold">01 Precision</span>
+        <h4>Zero Clutter Screens</h4>
+        <p>Every button, ledger, and report is tailored to your daily staff workflow so training takes minutes instead of weeks.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="badge-gold">02 Control</span>
+        <h4>Role Locked Security</h4>
+        <p>Cashiers and managers only see what they need while owners retain full audit logs, discount locks, and profit views.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="badge-gold">03 Speed</span>
+        <h4>Instant Cloud & Local Sync</h4>
+        <p>Fast browser-native performance across mobile, tablet, and desktop counters with clean digital receipts.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong style="color:var(--gold);">SURAQON</strong> — Command & Growth House</div>
+    <div>Custom POS, Ledgers & Executive Web Systems</div>
+  </footer>
+</main>
+
 <script>
-const fallbackSvg = (title, c1, c2) =>
+const makeFallback = (label, c1, c2) =>
   "data:image/svg+xml;utf8," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450" viewBox="0 0 900 450">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-      <rect width="900" height="450" fill="url(#g)"/>
-      <circle cx="720" cy="110" r="140" fill="rgba(245,201,139,0.14)"/>
-      <rect x="60" y="90" width="320" height="190" rx="18" fill="rgba(255,255,255,0.06)" stroke="rgba(245,201,139,0.35)"/>
-      <text x="85" y="145" fill="#f5c98b" font-family="sans-serif" font-size="16" font-weight="700">SURAQON LIVE</text>
-      <text x="85" y="185" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="800">${title}</text>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+      <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+      <rect width="1200" height="700" fill="url(#bg)"/>
+      <circle cx="960" cy="160" r="220" fill="rgba(243,198,134,0.14)"/>
+      <rect x="80" y="130" width="440" height="250" rx="24" fill="rgba(255,255,255,0.05)" stroke="rgba(243,198,134,0.4)"/>
+      <text x="115" y="195" fill="#f3c686" font-family="sans-serif" font-size="18" font-weight="700">SURAQON EXECUTIVE VIEW</text>
+      <text x="115" y="245" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">${label}</text>
     </svg>`
   );
 
-const sectors = [
+const verticals = [
   {
-    num: "01", name: "Real Estate and Builders", badge: "01 Real Estate Console",
-    cat: "REAL ESTATE AND BUILDERS",
-    title: "Every plot, installment, and file under live command",
-    desc: "Property installment ledgers, transfer logs, and automated due alerts in one clean screen",
+    num: "01", name: "Real Estate & Builders", slug: "real-estate",
+    pill: "01 · Real Estate Console", cat: "REAL ESTATE & BUILDERS",
+    osName: "SURAQON OS — Property & Installment Command",
+    title: "Every plot, installment, and file under live command.",
+    desc: "Property installment ledgers, transfer logs, and automated due alerts in one clean screen.",
     fx: "grid",
-    img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("Real Estate Ledger", "#132238", "#090d16"),
-    screen: [["Plot A 14 Corner", "Paid 85%", "ok"], ["Villa 09 Installment", "Due Today", "warn"], ["Commercial Bay 03", "Verified", "ok"]],
-    build: [["Plot and File Registry", "Included", "ok"], ["Installment Auto Alerts", "Included", "ok"], ["Transfer History Vault", "Included", "ok"]],
-    help: [["Zero missed installments", "High Impact", "ok"], ["Instant buyer statements", "Real Time", "ok"], ["Full partner visibility", "24/7", "ok"]]
+    img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
+    fb: makeFallback("Real Estate Ledger", "#132238", "#070a12"),
+    kpis: [["Total Plots", "1,240"], ["Collected", "PKR 48.5M"], ["Due Today", "14 Files"], ["Recovery", "98.2%"]],
+    bars: [55, 68, 62, 80, 74, 92, 98],
+    chartLabel: "7-Day Installment Collection Velocity", chartTrend: "+24.8% Recovery",
+    actions: ["+ Record Installment", "Send Due WhatsApp", "Print File Ledger"],
+    screen: [
+      ["Block A Plot 14 Corner", "Installment 8 of 12 · Malik Builders", "Paid PKR 1.2M", "ok"],
+      ["Executive Villa 09", "Transfer NOC & biometric verification", "Due Today", "gold"],
+      ["Commercial Bay 03", "Down payment & token receipt verified", "Cleared", "ok"]
+    ],
+    build: [
+      ["Property & Installment Ledger", "Automated monthly schedule & balance sheet", "Core Module", "ok"],
+      ["File Transfer & Commission Vault", "Dealer cuts & ownership history", "Included", "ok"],
+      ["WhatsApp Due Reminders", "Auto payment slips for buyers", "Automated", "ok"]
+    ],
+    helps: [
+      ["Zero Missed Installments", "Instant alerts before due dates pass", "+24% Cashflow", "ok"],
+      ["1-Click Buyer Statements", "Print or share clean ledgers anytime", "Instant", "ok"],
+      ["Full Partner Transparency", "Live project collection overview", "24/7 Access", "ok"]
+    ]
   },
   {
-    num: "02", name: "Events and Banquet Halls", badge: "02 Hall and Event Console",
-    cat: "EVENTS AND BANQUET HALLS",
-    title: "Warm bookings, zero date clashes, every advance on record",
-    desc: "Hall and lawn date visibility, advance vs balance tracking, and per head catering sheets",
-    fx: "pulse",
-    img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("Banquet Booking Desk", "#2b1d16", "#0b0d14"),
-    screen: [["Grand Lawn Evening", "Advance Paid", "ok"], ["Royal Hall Dec 18", "Balance Pending", "warn"], ["Catering 450 Guests", "Locked", "ok"]],
-    build: [["Live Date Calendar", "Included", "ok"], ["Advance and Balance Ledger", "Included", "ok"], ["Menu and Vendor Sheet", "Included", "ok"]],
-    help: [["Zero double bookings", "Guaranteed", "ok"], ["Clear event profit margin", "Instant", "ok"], ["Fast client receipts", "1 Click", "ok"]]
+    num: "02", name: "Events & Banquet Halls", slug: "banquet-halls",
+    pill: "02 · Hall & Event Console", cat: "EVENTS & BANQUET HALLS",
+    osName: "SURAQON OS — Banquet & Event Command",
+    title: "Warm bookings, zero date clashes, every advance on record.",
+    desc: "Hall and lawn date visibility, advance vs balance tracking, and per-head catering sheets.",
+    fx: "radar",
+    img: "https://images.unsplash.com/photo-1519167758481-83f5300c3a48?auto=format&fit=crop&w=1200&q=85",
+    fb: makeFallback("Banquet Hall Console", "#2a1b14", "#070a12"),
+    kpis: [["Booked Dates", "46 Events"], ["Advances", "PKR 8.4M"], ["Balance Due", "PKR 3.1M"], ["Clashes", "0"]],
+    bars: [60, 72, 85, 78, 90, 95, 100],
+    chartLabel: "Monthly Hall Occupancy & Advance Flow", chartTrend: "100% Weekend Lock",
+    actions: ["+ Lock Event Date", "Receive Advance", "Generate Catering Sheet"],
+    screen: [
+      ["Royal Grand Lawn — Dec 18", "450 Guests · Stage & lighting locked", "Advance Paid", "ok"],
+      ["Crystal Hall — Dec 22", "Final menu & per-head count check", "Balance Due", "gold"],
+      ["Decor & Catering Vendor", "Kitchen & floral payout reconciled", "Verified", "ok"]
+    ],
+    build: [
+      ["Multi-Hall Booking Calendar", "Day & night slot lock with zero overlap", "Core Module", "ok"],
+      ["Advance & Balance Ledger", "Stage-wise payment receipts", "Included", "ok"],
+      ["Per-Head Catering Calculator", "Auto food & vendor cost sheet", "Included", "ok"]
+    ],
+    helps: [
+      ["Eliminates Double Bookings", "Real-time slot lock across staff", "100% Safe", "ok"],
+      ["Protects Event Margins", "Tracks vendor & decor costs per event", "+18% Profit", "ok"],
+      ["Instant Client Vouchers", "Branded booking confirmation slips", "1-Click", "ok"]
+    ]
   },
   {
-    num: "03", name: "Clinics and Medical", badge: "03 Clinical Command",
-    cat: "CLINICS AND MEDICAL CENTERS",
-    title: "Smooth patient flow, clean billing, and instant records",
-    desc: "Token queue management, doctor revenue splits, and digital prescription history",
-    fx: "pulse",
-    img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("Medical Console", "#102a2e", "#090d14"),
-    screen: [["OPD Token 24", "In Room", "ok"], ["Lab Diagnostics", "2 Pending", "warn"], ["Daily Collection", "Reconciled", "ok"]],
-    build: [["Smart Token Queue", "Included", "ok"], ["Doctor Commission Split", "Included", "ok"], ["Patient Visit Archive", "Included", "ok"]],
-    help: [["Shorter waiting lines", "Fast Flow", "ok"], ["Zero billing leakage", "Audited", "ok"], ["Repeat patient follow up", "Automated", "ok"]]
+    num: "03", name: "Clinics & Medical", slug: "medical-clinics",
+    pill: "03 · Clinical Command", cat: "CLINICS & MEDICAL CENTERS",
+    osName: "SURAQON OS — Hospital & OPD Command",
+    title: "Smooth patient flow, clean billing, and instant records.",
+    desc: "Token queue management, doctor revenue splits, and digital prescription history.",
+    fx: "radar",
+    img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85",
+    fb: makeFallback("Medical Command", "#0f292d", "#070a12"),
+    kpis: [["OPD Tokens", "84 Today"], ["Lab Tests", "39 Done"], ["Avg Wait", "9 Mins"], ["Collection", "PKR 245K"]],
+    bars: [50, 64, 76, 82, 88, 91, 96],
+    chartLabel: "OPD & Diagnostics Daily Throughput", chartTrend: "3x Faster Checkout",
+    actions: ["+ Issue OPD Token", "Log Lab Slip", "Doctor Share Sheet"],
+    screen: [
+      ["OPD Token #24 — Dr. Kamran", "Consultation & ultrasound billed", "In Room", "ok"],
+      ["Lab & Diagnostics Desk", "2 blood panel reports pending", "Processing", "gold"],
+      ["Evening Shift Settlement", "OPD + Lab cash reconciled", "Matched", "ok"]
+    ],
+    build: [
+      ["Live Token & Queue Screen", "Reception to doctor room sync", "Core Module", "ok"],
+      ["Doctor Share & Lab Billing", "Automated fee splits per consultant", "Included", "ok"],
+      ["Digital Patient History", "Instant lookup by phone number", "Included", "ok"]
+    ],
+    helps: [
+      ["Faster Reception Checkout", "Cuts lobby crowding during peak hours", "3x Faster", "ok"],
+      ["Zero Unbilled Procedures", "Every lab & OPD slip logged", "Audited", "ok"],
+      ["Higher Patient Retention", "Automated follow-up visit reminders", "Smart", "ok"]
+    ]
   },
   {
-    num: "04", name: "Pharmacy and Retail", badge: "04 Retail POS Console",
-    cat: "PHARMACY AND RETAIL STORES",
-    title: "Fast barcode billing, expiry alerts, and live stock control",
-    desc: "Sub second checkout, batch expiry tracking, and low stock reorder triggers",
-    fx: "scan",
-    img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("Pharmacy and POS", "#172620", "#090d14"),
-    screen: [["Counter 01 POS", "Active", "ok"], ["Batch Expiry Watch", "4 Items", "warn"], ["Shift Cash Drawer", "Matched", "ok"]],
-    build: [["Barcode Billing Engine", "Included", "ok"], ["Expiry and Batch Guard", "Included", "ok"], ["Supplier Purchase Log", "Included", "ok"]],
-    help: [["Zero expired stock loss", "Protected", "ok"], ["3x faster checkout", "Live", "ok"], ["Exact daily net profit", "Instant", "ok"]]
+    num: "04", name: "Pharmacy & Retail", slug: "pharmacy-retail",
+    pill: "04 · Retail POS Console", cat: "PHARMACY & RETAIL STORES",
+    osName: "SURAQON OS — High-Speed Barcode POS",
+    title: "Fast barcode billing, expiry alerts, and live stock control.",
+    desc: "Sub-second checkout, batch expiry tracking, and low-stock reorder triggers.",
+    fx: "beam",
+    img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=85",
+    fb: makeFallback("Pharmacy & Retail POS", "#15261f", "#070a12"),
+    kpis: [["Active SKUs", "4,820"], ["Today Sales", "PKR 312K"], ["Expiry Watch", "4 Batches"], ["Net Margin", "26.4%"]],
+    bars: [65, 70, 74, 86, 89, 94, 99],
+    chartLabel: "Counter Checkout & Stock Turnover", chartTrend: "0.4s Scan Speed",
+    actions: ["+ New POS Bill", "Scan Batch Expiry", "Close Cash Shift"],
+    screen: [
+      ["Counter 01 Barcode POS", "Thermal receipt & tax threshold ready", "Live", "ok"],
+      ["Batch Expiry Watchlist", "4 medicine batches expiring in 30d", "Alert", "gold"],
+      ["Shift Drawer Closing", "Cash + QR payments balanced", "Verified", "ok"]
+    ],
+    build: [
+      ["High-Speed Barcode POS", "Keyboard & scanner first checkout", "Core Module", "ok"],
+      ["Batch & Expiry Guard", "Blocks expired items at counter", "Included", "ok"],
+      ["Supplier & Margin Ledger", "Tracks net profit per item sold", "Included", "ok"]
+    ],
+    helps: [
+      ["Stops Expiry & Shrinkage Loss", "Early alerts for slow-moving stock", "Protected", "ok"],
+      ["Handles Rush Hours Easily", "Instant search by salt or brand", "Zero Lag", "ok"],
+      ["Exact Daily Net Profit", "Know true cash vs card earnings", "Real-Time", "ok"]
+    ]
   },
   {
-    num: "05", name: "Schools and Campuses", badge: "05 Campus Desk",
-    cat: "SCHOOLS AND ACADEMIES",
-    title: "Fee recovery, attendance, and parent updates in sync",
-    desc: "Automated monthly fee vouchers, defaulter tracking, and staff attendance desk",
-    fx: "grid",
-    img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("Campus Fee Desk", "#182036", "#090d14"),
-    screen: [["Grade 10 Fee Desk", "92% Paid", "ok"], ["Pending Vouchers", "18 Students", "warn"], ["Morning Attendance", "Synced", "ok"]],
-    build: [["Fee Voucher Generator", "Included", "ok"], ["Attendance and SMS Log", "Included", "ok"], ["Expense and Payroll", "Included", "ok"]],
-    help: [["Faster fee collection", "Up 28%", "ok"], ["Zero register paperwork", "Digital", "ok"], ["Clear campus cashflow", "Daily", "ok"]]
+    num: "05", name: "Schools & Campuses", slug: "schools-campus",
+    pill: "05 · Campus Fee Desk", cat: "SCHOOLS & ACADEMIES",
+    osName: "SURAQON OS — Campus Fee & Attendance ERP",
+    title: "Fee recovery, attendance, and parent updates in sync.",
+    desc: "Automated monthly fee vouchers, defaulter tracking, and staff attendance desk.",
+    fx: "orbit",
+    img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85",
+    fb: makeFallback("Campus Fee Desk", "#172036", "#070a12"),
+    kpis: [["Students", "1,150"], ["Fee Paid", "94.2%"], ["Defaulters", "18 Slips"], ["Attendance", "97.8%"]],
+    bars: [58, 74, 83, 88, 92, 95, 97],
+    chartLabel: "Monthly Fee Challan Recovery Rate", chartTrend: "+28% Faster Collection",
+    actions: ["+ Collect Student Fee", "Generate Challans", "SMS Absent Parents"],
+    screen: [
+      ["Grade 10 Monthly Vouchers", "142 of 150 tuition slips cleared", "94% Paid", "ok"],
+      ["Pending Fee Defaulters", "18 reminders queued for parents", "Follow-Up", "gold"],
+      ["Morning Campus Attendance", "All 28 sections marked on time", "Complete", "ok"]
+    ],
+    build: [
+      ["1-Click Monthly Fee Vouchers", "Auto arrears, discounts & fine rules", "Core Module", "ok"],
+      ["Student & Staff Attendance", "Daily absent alerts for parents", "Included", "ok"],
+      ["Campus Expense & Payroll", "Complete monthly P&L statement", "Included", "ok"]
+    ],
+    helps: [
+      ["Boosts Monthly Fee Recovery", "Eliminates manual register mistakes", "+28% Faster", "ok"],
+      ["Saves Admin Hours", "Generates 1,000+ challans in seconds", "Automated", "ok"],
+      ["Clear Principal Dashboard", "Live fee vs salary overview", "24/7 View", "ok"]
+    ]
   },
   {
-    num: "06", name: "Fitness and Gyms", badge: "06 Club Member Desk",
-    cat: "GYMS AND FITNESS CLUBS",
-    title: "Active memberships, renewal alerts, and trainer schedules",
-    desc: "Auto expiry reminders, personal training logs, and supplement counter billing",
-    fx: "pulse",
-    img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("Fitness Club Desk", "#261b2e", "#090d14"),
-    screen: [["Active Members", "340 Live", "ok"], ["Renewals Due", "12 Today", "warn"], ["PT Sessions", "On Track", "ok"]],
-    build: [["Member Renewal Tracker", "Included", "ok"], ["Trainer Slot Roster", "Included", "ok"], ["Supplement POS", "Included", "ok"]],
-    help: [["Higher renewal rate", "Automated", "ok"], ["Zero unpaid walk ins", "Controlled", "ok"], ["Clean monthly revenue", "Visible", "ok"]]
-  },
-  {
-    num: "07", name: "Logistics and Fleet", badge: "07 Fleet Command",
-    cat: "LOGISTICS AND TRANSPORT",
-    title: "Every vehicle, fuel log, and delivery trip accounted for",
-    desc: "Trip profit sheets, diesel audit logs, and maintenance reminders per vehicle",
-    fx: "scan",
-    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("Fleet and Logistics", "#162433", "#090d14"),
-    screen: [["Fleet Unit 14", "In Transit", "ok"], ["Diesel Variance", "Review", "warn"], ["Route Manifests", "19 Closed", "ok"]],
-    build: [["Trip and Bilty Ledger", "Included", "ok"], ["Fuel and Tyre Audit", "Included", "ok"], ["Client Freight Billing", "Included", "ok"]],
-    help: [["Stops fuel pilferage", "Audited", "ok"], ["Per truck net profit", "Clear", "ok"], ["Faster client invoicing", "Same Day", "ok"]]
-  },
-  {
-    num: "08", name: "E Commerce Brands", badge: "08 Order Command",
-    cat: "E COMMERCE AND D2C",
-    title: "COD reconciliation, courier returns, and ad ROAS in one view",
-    desc: "Track dispatched parcels, RTO losses, and net profit after ad spend",
-    fx: "grid",
-    img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("E Commerce Command", "#1c2438", "#090d14"),
-    screen: [["Dispatched Orders", "410 Live", "ok"], ["Courier COD Pending", "PKR 340K", "warn"], ["Net Ad Margin", "Healthy", "ok"]],
-    build: [["COD Settlement Tracker", "Included", "ok"], ["Return and RTO Guard", "Included", "ok"], ["SKU Profit Calculator", "Included", "ok"]],
-    help: [["Zero lost COD parcels", "Tracked", "ok"], ["True daily profit", "Verified", "ok"], ["Fast inventory restock", "Smart", "ok"]]
-  },
-  {
-    num: "09", name: "Restaurants and Cafes", badge: "09 Kitchen and POS",
-    cat: "RESTAURANTS AND DINING",
-    title: "Table orders, kitchen speed, and food cost control",
-    desc: "Live table status, recipe ingredient deduction, and takeaway rider settlement",
-    fx: "scan",
-    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
-    fb: fallbackSvg("Restaurant Command", "#2b1c18", "#090d14"),
-    screen: [["Dine In Tables", "14 Active", "ok"], ["Kitchen Prep Avg", "11 Mins", "ok"], ["Rider Cash Settlement", "2 Open", "warn"]],
-    build: [["Table and Takeaway POS", "Included", "ok"], ["Recipe Stock Control", "Included", "ok"], ["Shift Closing Audit", "Included", "ok"]],
-    help: [["Controls kitchen waste", "Tracked", "ok"], ["Faster table turnover", "Smooth", "ok"], ["Zero cash discrepancy", "Locked", "ok"]]
+    num: "06", name: "Fitness & Gyms", slug: "fitness-gyms",
+    pill: "06 · Club Member Desk", cat: "GYMS & FITNESS CLUBS",
+    osName: "SURAQON OS — Club Membership & PT Desk",
+    title: "Active memberships, renewal alerts, and trainer schedules.",
+    desc: "Auto expiry reminders, personal training logs, and supplement counter billing.",
+    fx: "radar",
+    img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85",
+    fb: makeFallback("Fitness Club Desk", "#24192e", "#070a12"),
+    kpis: [["Active Members", "420"], ["Renewals Due", "11 Today"], ["PT Sessions", "36 Live"], ["Bar Sales", "PKR 48K"]],
+    bars: [62, 69, 75, 81, 87, 93, 96],
+    chartLabel: "Member Retention & Renewal Velocity", chartTrend: "+22% Repeat Renewals",
+    actions: ["+ Renew Membership", "Verify Gate Entry", "Log PT Session"],
+    screen: [
+      ["Check-In Gate Console", "Membership status verified on entry", "Active", "ok"],   {
+    num: "09", name: "Restaurants & Cafes", slug: "restaurants-dining",
+    pill: "09 · Kitchen & POS", cat: "RESTAURANTS & DINING",
+    osName: "SURAQON OS — Restaurant & Kitchen Command",
+    title: "Table orders, kitchen speed, and food cost control.",
+    desc: "Live table status, recipe ingredient deduction, and takeaway rider settlement.",
+    fx: "beam",
+    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+    fb: makeFallback("Restaurant Command", "#291b17", "#070a12"),
+    kpis: [["Live Tables", "18 / 24"], ["Prep Time", "11 Mins"], ["Food Cost", "28.4%"], ["Shift Sales", "PKR 418K"]],
+    bars: [60, 72, 81, 86, 91, 95, 100],
+    chartLabel: "Dine-In, Takeaway & Delivery Velocity", chartTrend: "Zero Kitchen Leakage",
+    actions: ["+ Fire Kitchen KOT", "Settle Rider COD", "Close Shift Audit"],
+    screen: [
+      ["Dine-In Floor Plan", "18 tables active · KOT synced to kitchen", "Live", "ok"],
+      ["Delivery Rider Cash", "2 riders awaiting COD drop-off", "2 Open", "gold"],
+      ["Recipe Stock Deduction", "Chicken, cheese & bun stock updated", "Auto", "ok"]
+    ],
+    build: [
+      ["Table, Takeaway & Delivery POS", "Instant KOT printing & split bills", "Core Module", "ok"],
+      ["Recipe & Kitchen Inventory", "Auto deducts raw ingredients per dish", "Included", "ok"],
+      ["Rider & Foodpanda Audit", "Reconciles platform payouts & cash", "Included", "ok"]
+    ],
+    helps: [
+      ["Stops Kitchen Wastage", "Compares ideal vs actual food usage", "Controlled", "ok"],
+      ["Faster Table Turnover", "Zero order confusion at peak dinner", "Smooth", "ok"],
+      ["Tight Shift Closing", "Every void & discount requires PIN", "Locked", "ok"]
+    ]
   }
 ];
 
-let currentIdx = 0;
-let currentTab = "screen";
+let activeIndex = 0;
+let activeTab = "screen";
 
-function renderPills() {
-  const bar = document.getElementById("pillBar");
-  bar.innerHTML = sectors.map((s, i) =>
-    `<button class="pill ${i === currentIdx ? 'active' : ''}" onclick="selectSector(${i})">
-      <span class="num">${s.num}</span><span>${s.name}</span>
-    </button>`
-  ).join("");
+function renderRail() {
+  const rail = document.getElementById("sectorRail");
+  rail.innerHTML = verticals.map((v, i) => `
+    <button class="sector-btn ${i === activeIndex ? "active" : ""}" onclick="pickSector(${i})">
+      <span class="num-tag">${v.num}</span>
+      <span>${v.name}</span>
+    </button>
+  `).join("");
 }
 
-function selectSector(idx) {
-  currentIdx = idx;
-  renderPills();
-  const s = sectors[idx];
-  const img = document.getElementById("secImg");
-  img.onerror = () => { img.src = s.fb; };
-  img.src = s.img;
+function pickSector(index) {
+  activeIndex = index;
+  renderRail();
+  const v = verticals[index];
 
-  document.getElementById("secBadge").textContent = s.badge;
-  document.getElementById("secCat").textContent = s.cat;
-  document.getElementById("secTitle").textContent = s.title;
-  document.getElementById("secDesc").textContent = s.desc;
+  const img = document.getElementById("stageImg");
+  img.onerror = () => { img.src = v.fb; };
+  img.src = v.img;
 
-  const fx = document.getElementById("fxLayer");
-  if (s.fx === "grid") fx.innerHTML = '<div class="fx-grid"></div>';
-  else if (s.fx === "pulse") fx.innerHTML = '<div class="fx-pulse"></div>';
-  else fx.innerHTML = '<div class="fx-scan"></div>';
+  document.getElementById("chromeUrl").textContent = "command.suraqon.app/" + v.slug;
+  document.getElementById("chromeNum").textContent = v.num + " / 09";
+  document.getElementById("stagePill").textContent = v.pill;
+  document.getElementById("stageCat").textContent = v.cat;
+  document.getElementById("stageTitle").textContent = v.title;
+  document.getElementById("stageDesc").textContent = v.desc;
+  document.getElementById("osHeading").textContent = v.osName;
+  document.getElementById("footerSectorLabel").textContent = v.num + " · " + v.name;
+  document.getElementById("selectedVerticalInput").value = v.num + " — " + v.name;
+  document.getElementById("osSimMsg").style.display = "none";
 
-  renderTab();
+  const fx = document.getElementById("fxWrap");
+  if (v.fx === "grid") fx.innerHTML = '<div class="fx-arch-grid"></div>';
+  else if (v.fx === "radar") fx.innerHTML = '<div class="fx-radar"></div>';
+  else if (v.fx === "orbit") fx.innerHTML = '<div class="fx-orbit"></div>';
+  else fx.innerHTML = '<div class="fx-beam"></div>';
+
+  document.getElementById("osKpis").innerHTML = v.kpis.map(k => `
+    <div class="os-kpi"><span>${k[0]}</span><strong>${k[1]}</strong></div>
+  `).join("");
+
+  document.getElementById("chartLabel").textContent = v.chartLabel;
+  document.getElementById("chartTrend").textContent = v.chartTrend;
+  document.getElementById("osBars").innerHTML = v.bars.map((val, idx) => `
+    <div class="bar-col ${idx >= 5 ? 'hi' : ''}" style="height:${val}%"></div>
+  `).join("");
+
+  document.getElementById("osActions").innerHTML = v.actions.map(act => `
+    <button class="os-act-btn" onclick="runOsAction('${act}')">${act}</button>
+  `).join("");
+
+  renderLedger();
 }
 
-function setTab(tab, btn) {
-  currentTab = tab;
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+function runOsAction(actionName) {
+  const v = verticals[activeIndex];
+  const msg = document.getElementById("osSimMsg");
+  msg.style.display = "block";
+  msg.textContent = `✓ Executed "${actionName}" on ${v.num} ${v.name} console — Ledger synced in 0.3s.`;
+}
+
+function switchTab(tab, btn) {
+  activeTab = tab;
+  document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
-  renderTab();
+  const badges = { screen: "LIVE SYNC", build: "ARCHITECTURE", helps: "OWNER ROI" };
+  document.getElementById("osBadge").textContent = badges[tab];
+  renderLedger();
 }
 
-function renderTab() {
-  const rows = sectors[currentIdx][currentTab];
-  document.getElementById("tabContent").innerHTML = rows.map(r =>
-    `<div class="row"><span>${r[0]}</span><span class="${r[2] === 'ok' ? 'tag-ok' : 'tag-warn'}">${r[1]}</span></div>`
-  ).join("");
+function renderLedger() {
+  const rows = verticals[activeIndex][activeTab];
+  document.getElementById("ledgerRows").innerHTML = rows.map(r => `
+    <div class="ledger-row">
+      <div><strong>${r[0]}</strong><small>${r[1]}</small></div>
+      <span class="${r[3] === "ok" ? "badge-ok" : "badge-gold"}">${r[2]}</span>
+    </div>
+  `).join("");
 }
 
-function updateEst(val) {
-  const vol = val * 100000;
-  const save = Math.round(vol * 0.09);
-  document.getElementById("estDisplay").textContent = "PKR " + vol.toLocaleString();
-  document.getElementById("estSave").textContent = "Estimated monthly recovery PKR " + save.toLocaleString();
+function calcLeak(val) {
+  const monthly = val * 100000;
+  const annualSave = Math.round(monthly * 0.09 * 12);
+  document.getElementById("volText").textContent = "PKR " + monthly.toLocaleString();
+  document.getElementById("saveText").textContent = "PKR " + annualSave.toLocaleString() + " / yr";
 }
 
-function sendBrief(channel) {
-  const s = sectors[currentIdx];
-  const box = document.getElementById("briefNotice");
-  box.style.display = "block";
-  box.textContent = `${channel} brief prepared for ${s.num} ${s.name}`;
+function dispatchBrief(channel) {
+  const v = verticals[activeIndex];
+  const name = document.getElementById("ownerName").value.trim() || "Executive Owner";
+  const city = document.getElementById("ownerCity").value.trim() || "Karachi";
+  const toast = document.getElementById("toastBox");
+  toast.style.display = "block";
+  toast.textContent = `${channel} brief generated for ${name} (${city}) — Sector ${v.num}: ${v.name}.`;
 }
 
-const hero = document.getElementById("heroCard");
-hero.addEventListener("mousemove", (e) => {
-  const r = hero.getBoundingClientRect();
-  const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
-  const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
-  hero.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
+const mono = document.getElementById("heroMonolith");
+mono.addEventListener("mousemove", (e) => {
+  const rect = mono.getBoundingClientRect();
+  const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -9;
+  const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+  mono.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
 });
-hero.addEventListener("mouseleave", () => { hero.style.transform = "rotateX(0) rotateY(0)"; });
+mono.addEventListener("mouseleave", () => {
+  mono.style.transform = "rotateX(0deg) rotateY(0deg)";
+});
 
-selectSector(0);
+pickSector(0);
 </script>
 </body>
 </html>
