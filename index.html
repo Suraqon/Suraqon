@@ -34,9 +34,10 @@
       --bg: #070b19;
       --bg-elevated: #0d1428;
       --card: #101933;
-      --border: rgba(244, 194, 154, 0.16);
-      --border-strong: rgba(244, 194, 154, 0.36);
+      --border: rgba(244, 194, 154, 0.18);
+      --border-strong: rgba(244, 194, 154, 0.42);
       --gold: #f4c29a;
+      --gold-deep: #c88d60;
       --text: #f7f4ef;
       --muted: #a6b0c8;
       --green: #3dd68c;
@@ -54,85 +55,626 @@
       line-height: 1.55;
       overflow-x: hidden;
     }
-    #bg3dCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    .ambient-glow {
-      position: fixed; inset: 0; z-index: 1; pointer-events: none;
-      background:
-        radial-gradient(circle at 82% 14%, rgba(244, 194, 154, 0.08), transparent 44%),
-        radial-gradient(circle at 16% 42%, rgba(36, 62, 130, 0.16), transparent 50%),
-        linear-gradient(180deg, rgba(7, 11, 25, 0.56) 0%, rgba(7, 11, 25, 0.8) 55%, rgba(7, 11, 25, 0.94) 100%);
+    #bg3dCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
-    .wrap { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 0 18px 104px; }
-    header { position: sticky; top: 0; z-index: 30; background: rgba(7, 11, 25, 0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-    .header-inner { max-width: 720px; margin: 0 auto; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(244, 194, 154, 0.1), transparent 44%),
+        radial-gradient(circle at 16% 42%, rgba(36, 62, 130, 0.18), transparent 50%),
+        linear-gradient(180deg, rgba(7, 11, 25, 0.54) 0%, rgba(7, 11, 25, 0.78) 55%, rgba(7, 11, 25, 0.94) 100%);
+    }
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 18px 110px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 11, 25, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
     .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-logo { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; object-fit: cover; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
-    .brand-name { font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: 0.2em; }
-    .header-tag { font-family: var(--mono); font-size: 11px; color: var(--gold); border: 1px solid var(--border-strong); background: rgba(244, 194, 154, 0.08); padding: 6px 12px; border-radius: 999px; letter-spacing: 0.08em; }
-    .hero { padding: 34px 0 24px; }
-    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: inline-flex; align-items: center; gap: 8px; }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-    h1 { font-family: var(--serif); font-size: clamp(38px, 8vw, 54px); line-height: 1.05; font-weight: 700; margin-bottom: 14px; }
-    .hero-subline { font-size: 17px; font-weight: 500; color: #e2e7f5; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .leak-pill { background: rgba(244, 194, 154, 0.13); border: 1px solid var(--border-strong); color: var(--gold); padding: 3px 11px; border-radius: 8px; font-style: italic; font-family: var(--serif); font-size: 19px; }
-    .hero-desc { color: var(--muted); font-size: 14.5px; max-width: 600px; margin-bottom: 22px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 24px; }
-    .btn-primary { background: var(--gold); color: #070b19; border: 1px solid var(--gold); padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-    .btn-secondary { background: rgba(16, 25, 51, 0.85); color: var(--text); border: 1px solid var(--border-strong); padding: 13px 20px; border-radius: 12px; font-weight: 500; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-    .command-ribbon { background: linear-gradient(135deg, rgba(16, 25, 51, 0.94), rgba(10, 16, 34, 0.98)); border: 1px solid var(--border-strong); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .metric-box { padding: 6px 8px; border-left: 2px solid rgba(244, 194, 154, 0.35); }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .brand-name {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+    .header-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+      background: rgba(244, 194, 154, 0.08);
+      padding: 6px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .hero { padding: 34px 0 22px; }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      flex-shrink: 0;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(38px, 8vw, 54px);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-subline {
+      font-size: 17px;
+      font-weight: 500;
+      color: #e2e7f5;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .leak-pill {
+      background: rgba(244, 194, 154, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      padding: 3px 11px;
+      border-radius: 8px;
+      font-style: italic;
+      font-family: var(--serif);
+      font-size: 19px;
+    }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 640px;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #070b19;
+      border: 1px solid var(--gold);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(244, 194, 154, 0.24); }
+    .btn-secondary {
+      background: rgba(16, 25, 51, 0.88);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .command-ribbon {
+      background: linear-gradient(135deg, rgba(16, 25, 51, 0.94), rgba(10, 16, 34, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .metric-box {
+      padding: 6px 8px;
+      border-left: 2px solid rgba(244, 194, 154, 0.35);
+    }
     .metric-box:first-child { border-left: none; }
-    .metric-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-    .metric-val { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--gold); margin-top: 2px; }
-    .section-head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 28px 0 11px; }
-    .section-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+    .section-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 30px 0 11px;
+    }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
     .scroll-controls { display: inline-flex; align-items: center; gap: 6px; }
-    .scroll-arrow { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border-strong); background: rgba(16, 25, 51, 0.92); color: var(--gold); font-family: var(--mono); font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .scroll-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: rgba(16, 25, 51, 0.92);
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
     .scroll-arrow:hover { background: rgba(244, 194, 154, 0.16); }
     .sector-strip-wrap { position: relative; display: flex; align-items: center; gap: 8px; }
-    .pills-row { display: flex; flex-wrap: nowrap; gap: 9px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: rgba(244, 194, 154, 0.45) rgba(13, 20, 40, 0.6); flex: 1; }
+    .pills-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(244, 194, 154, 0.45) rgba(13, 20, 40, 0.6);
+      flex: 1;
+    }
     .pills-row::-webkit-scrollbar { height: 5px; }
     .pills-row::-webkit-scrollbar-track { background: rgba(13, 20, 40, 0.6); border-radius: 999px; }
     .pills-row::-webkit-scrollbar-thumb { background: rgba(244, 194, 154, 0.48); border-radius: 999px; }
-    .sector-pill { flex: 0 0 auto; white-space: nowrap; background: rgba(16, 25, 51, 0.92); border: 1px solid var(--border); color: var(--text); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
-    .sector-pill.active { background: var(--gold); color: #070b19; border-color: var(--gold); font-weight: 600; }
-    .trust-card { margin-top: 14px; background: rgba(16, 25, 51, 0.86); border: 1px solid var(--border); border-radius: 16px; padding: 15px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 18px; }
+    .sector-pill {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      background: rgba(16, 25, 51, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .sector-pill:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .sector-pill.active {
+      background: var(--gold);
+      color: #070b19;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .trust-card {
+      margin-top: 14px;
+      background: rgba(16, 25, 51, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 18px;
+    }
     .trust-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: #e6ebf7; }
     .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-    .showcase-card { margin-top: 18px; background: rgba(16, 25, 51, 0.95); border: 1px solid var(--border-strong); border-radius: 20px; overflow: hidden; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45); }
-    .photo-stage { position: relative; height: 255px; width: 100%; overflow: hidden; background: #0a1022; }
-    .photo-stage img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.06) brightness(0.9); animation: slowKenBurns 18s ease-in-out infinite alternate; }
+    .showcase-card {
+      margin-top: 18px;
+      background: rgba(16, 25, 51, 0.95);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .showcase-card:hover { box-shadow: 0 26px 56px rgba(0, 0, 0, 0.56); }
+    .photo-stage { position: relative; height: 250px; width: 100%; overflow: hidden; background: #0a1022; }
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) brightness(0.9);
+      animation: slowKenBurns 18s ease-in-out infinite alternate;
+    }
     @keyframes slowKenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.07) translate(-1%, -1%); } }
-    .photo-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 11, 25, 0.24) 0%, rgba(16, 25, 51, 0.98) 100%); }
-    .photo-badges { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .badge-tag { background: rgba(7, 11, 25, 0.84); backdrop-filter: blur(8px); border: 1px solid var(--border-strong); color: var(--gold); font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 8px; }
-    .badge-live { background: rgba(7, 11, 25, 0.84); backdrop-filter: blur(8px); border: 1px solid rgba(61, 214, 140, 0.38); color: var(--green); font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 25, 0.24) 0%, rgba(16, 25, 51, 0.98) 100%);
+    }
+    .photo-badges {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-tag {
+      background: rgba(7, 11, 25, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .badge-live {
+      background: rgba(7, 11, 25, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(61, 214, 140, 0.38);
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
     .showcase-body { padding: 18px 20px 20px; }
     .showcase-title { font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1.15; }
-    .showcase-tagline { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold); margin-top: 6px; }
-    .mode-tabs { margin-top: 18px; background: rgba(13, 20, 40, 0.94); border: 1px solid var(--border); border-radius: 14px; padding: 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .mode-tab { background: transparent; border: none; color: var(--muted); padding: 11px 8px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .showcase-tagline {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+    .mode-tabs {
+      margin-top: 18px;
+      background: rgba(13, 20, 40, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .mode-tab.active { background: var(--gold); color: #070b19; }
-    .mode-panel { margin-top: 14px; background: rgba(16, 25, 51, 0.94); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
-    .panel-subhead { font-family: var(--mono); font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .mode-panel {
+      margin-top: 14px;
+      background: rgba(16, 25, 51, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .panel-subhead {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .cover-chip { background: rgba(244, 194, 154, 0.08); border: 1px solid var(--border); font-size: 12.5px; padding: 6px 12px; border-radius: 999px; }
+    .cover-chip {
+      background: rgba(244, 194, 154, 0.08);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
     .build-list { display: grid; gap: 10px; }
-    .build-item { background: rgba(7, 11, 25, 0.64); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; }
-    .diamond { color: var(--gold); font-size: 12px; margin-top: 2px; }
-    .view-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(7, 11, 25, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
-    .view-btn { background: transparent; border: none; color: var(--muted); padding: 9px 6px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .view-btn.active { background: rgba(244, 194, 154, 0.16); color: var(--gold); border: 1px solid var(--border-strong); }
+    .build-item {
+      background: rgba(7, 11, 25, 0.66);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .diamond { color: var(--gold); font-size: 12px; margin-top: 2px; flex-shrink: 0; }
+    .view-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(7, 11, 25, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .view-btn.active {
+      background: rgba(244, 194, 154, 0.16);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+    }
     .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .kpi-box { background: rgba(7, 11, 25, 0.72); border: 1px solid var(--border); border-radius: 12px; padding: 11px 10px; text-align: center; }
+    .kpi-box {
+      background: rgba(7, 11, 25, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      text-align: center;
+    }
     .kpi-lbl { font-size: 11px; color: var(--muted); }
     .kpi-num { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--gold); margin-top: 3px; }
-    .att-row { display: flex; justify-content: space-between; align-items: center; background: rgba(7, 11, 25, 0.65); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; margin-top: 8px; gap: 10px; font-size: 13px; }
+    .att-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 11, 25, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      gap: 10px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
     .att-actions { display: flex; gap: 6px; }
-    .att-btn { background: rgba(16, 25, 51, 0.9); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 5px 8px; border-radius: 7px; cursor: pointer; }
+    .att-btn {
+      background: rgba(16, 25, 51, 0.9);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
     .att-btn.active-p { background: rgba(61, 214, 140, 0.2); color: var(--green); border-color: var(--green); }
     .att-btn.active-l { background: rgba(244, 194, 154, 0.2); color: var(--gold); border-color: var(--gold); }
     .att-btn.active-a { background: rgba(255, 107, 107, 0.2); color: var(--red); border-color: var(--red); }
+
+    /* VIP 3D Pop-Up Package Cards & Common Add-Ons */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .pkg-card-3d {
+      position: relative;
+      background: linear-gradient(160deg, rgba(20, 31, 63, 0.96), rgba(10, 16, 35, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pkg-card-3d:hover {
+      transform: translateY(-7px) scale(1.015);
+      border-color: var(--border-strong);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 194, 154, 0.14);
+    }
+    .pkg-card-3d.featured {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(244, 194, 154, 0.12), rgba(12, 19, 41, 0.98));
+    }
+    .pkg-card-3d.selected-pkg {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(61, 214, 140, 0.45), 0 22px 44px rgba(0, 0, 0, 0.5);
+    }
+    .pkg-tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(244, 194, 154, 0.12);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+    }
+    .pkg-price-main {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      margin-top: 8px;
+    }
+    .pkg-price-sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+    .pkg-prev-note {
+      font-size: 12px;
+      color: #dce3f5;
+      background: rgba(7, 11, 25, 0.65);
+      border-left: 2px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 6px;
+    }
+    .pkg-features { display: grid; gap: 8px; }
+    .pkg-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: #e6ebf7;
+    }
+    .pkg-select-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: rgba(244, 194, 154, 0.12);
+      color : var(--gold);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .pkg-select-btn:hover, .pkg-card-3d.selected-pkg .pkg-select-btn {
+      background: var(--gold);
+      color: #070b19;
+      border-color: var(--gold);
+    }
+    .addons-box {
+      margin-top: 18px;
+      background: rgba(16, 25, 51, 0.95);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .addon-list { display: grid; gap: 10px; margin-top: 12px; }
+    .addon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(7, 11, 25, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .addon-row:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .addon-row.checked { border-color: var(--green); background: rgba(61, 214, 140, 0.08); }
+    .addon-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .addon-rate { font-family: var(--mono); font-size: 11.5px; color: var(--gold); white-space: nowrap; }
+    .estimate-bar {
+      margin-top: 14px;
+      background: rgba(7, 11, 25, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 7, 17, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card-3d {
+      max-width: 480px;
+      width: 100%;
+      background: linear-gradient(160deg, rgba(20, 31, 63, 0.99), rgba(8, 13, 28, 0.99));
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.68);
+      animation: popIn3d 0.24s ease-out;
+    }
+    @keyframes popIn3d {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @media (max-width: 560px) {
+      .command-ribbon { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: 1fr; }
+      .photo-stage { height: 210px; }
+    }
   </style>
 </head>
 <body>
@@ -142,7 +684,8 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="SURAQON SYSTEMS Logo">
+        <img src="./logo.png" alt="SURAQON SYSTEMS Logo" class="brand-logo" onerror="this.style.display='none';document.getElementById('fallbackLogoSvg').style.display='block';" />
+        <svg id="fallbackLogoSvg" class="brand-logo" style="display:none;" viewBox="0 0 64 64" role="img" aria-label="SURAQON SYSTEMS Logo">
           <defs>
             <linearGradient id="sqGoldGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#f4c29a" />
@@ -154,7 +697,7 @@
         </svg>
         <div class="brand-name">SURAQON SYSTEMS</div>
       </div>
-      <div class="header-tag">EXECUTIVE COMMAND</div>
+      <div class="header-tag">3D COMMAND &amp; PACKAGES</div>
     </div>
   </header>
 
@@ -166,7 +709,8 @@
       <p class="hero-desc">We sit with you, learn how your day really runs, and build the quiet systems and executive visibility that make it run better. No new machines to buy. No jargon. Your records stay yours.</p>
       <div class="hero-actions">
         <a href="#sectors" class="btn-primary">See it for your business</a>
-        <a href="#brief" class="btn-secondary">Tell us about yours</a>
+        <a href="#packages" class="btn-secondary">Explore 9-Sector Packages</a>
+        <a href="#brief" class="btn-secondary">WhatsApp Brief</a>
       </div>
       <div class="command-ribbon">
         <div class="metric-box"><div class="metric-label">DATA OWNERSHIP</div><div class="metric-val">100%</div></div>
@@ -188,23 +732,23 @@
       </div>
 
       <div class="trust-card">
-        <div class="trust-item"><span class="trust-dot"></span><span>Works on phones you already own</span></div>
+        <div class="trust-item"><span class="trust-dot"></span><span>Works on phones, tablets &amp; computers</span></div>
         <div class="trust-item"><span class="trust-dot"></span><span>100% of your data is yours</span></div>
-        <div class="trust-item"><span class="trust-dot"></span><span>You pay as you see progress</span></div>
-        <div class="trust-item"><span class="trust-dot"></span><span>Staff trained in person</span></div>
+        <div class="trust-item"><span class="trust-dot"></span><span>50 / 30 / 20 progress milestones</span></div>
+        <div class="trust-item"><span class="trust-dot"></span><span>Staff trained in plain language</span></div>
       </div>
 
-      <div class="showcase-card">
+      <div class="showcase-card" id="showcaseTiltCard">
         <div class="photo-stage">
           <img id="sectorPhoto" src="" alt="Sector Visual" loading="eager" />
           <div class="photo-overlay"></div>
           <div class="photo-badges">
             <span class="badge-tag" id="sectorCode">SECTOR 01</span>
-            <span class="badge-live"><span class="live-dot"></span> LIVE COMMAND VIEW</span>
+            <span class="badge-live"><span class="live-dot"></span> 3D REAL ESTATE &amp; OPS VIEW</span>
           </div>
         </div>
         <div class="showcase-body">
-          <h2 class="showcase-title" id="sectorName">Real Estate &amp; Builders</h2>
+          <h2 class="showcase-title" id="sectorName">Real Estate &amp; Property Dealers</h2>
           <div class="showcase-tagline" id="sectorTagline">EVERY PLOT FLAT AND INSTALMENT IN ONE CALM VIEW</div>
         </div>
       </div>
@@ -218,6 +762,26 @@
       <div class="mode-panel" id="modePanel"></div>
     </section>
 
+    <section class="block" id="packages" style="margin-top:36px;">
+      <div class="section-label">CUMULATIVE 4-TIER PACKAGES (BRONZE TO PLATINUM)</div>
+      <h2 class="block-title" style="font-family:var(--serif);font-size:33px;line-height:1.15;margin-bottom:8px;">Packages for <em style="color:var(--gold);font-style:italic;" id="pkgSectorTitle">Real Estate &amp; Property Dealers</em></h2>
+      <p class="block-sub" style="color:var(--muted);font-size:14px;margin-bottom:14px;">Every higher tier includes everything from the previous tier plus new capabilities. Tap any tier to inspect its 3D pop-up details or add it directly to your brief.</p>
+      <div id="packageGrid" class="pkg-grid"></div>
+
+      <div class="addons-box">
+        <div class="panel-subhead" style="margin-bottom:4px;">COMMON ADD-ONS (AVAILABLE ON ANY PACKAGE)</div>
+        <div style="font-size:13px;color:var(--muted);">Select optional add-ons below to include them in your live estimate and WhatsApp brief:</div>
+        <div id="commonAddonsList" class="addon-list"></div>
+        <div class="estimate-bar">
+          <div>
+            <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;">SELECTED PACKAGE + ADD-ONS</div>
+            <div id="selectedPkgSummary" style="font-size:14px;font-weight:600;color:var(--gold);margin-top:2px;">Bronze — PKR 22,000 (+PKR 3,000/mo)</div>
+          </div>
+          <a href="#brief" class="btn-primary" style="padding:10px 16px;font-size:13px;">Send Brief on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
     <section class="block" style="margin-top:34px;">
       <div class="section-label">YOUR EVENING BACK</div>
       <h2 class="block-title" style="font-family:var(--serif);font-size:32px;line-height:1.15;margin-bottom:8px;">The same day <em style="color:var(--gold);font-style:italic;">before and after</em></h2>
@@ -227,39 +791,6 @@
         <button id="btnWith" type="button" style="background:transparent;color:var(--muted);border:none;padding:11px;border-radius:9px;font-weight:600;cursor:pointer;">With Suraqon</button>
       </div>
       <div id="compareCard" style="background:rgba(16,25,51,0.95);border:1px solid var(--border-strong);border-radius:18px;padding:20px;"></div>
-    </section>
-
-    <section class="block" style ="margin-top:34px;">
-      <div class="section-label">WHERE TO BEGIN</div>
-      <h2 class="block-title" style="font-family:var(--serif);font-size:32px;line-height:1.15;margin-bottom:8px;">Start where it <em style="color:var(--gold);font-style:italic;">hurts most</em></h2>
-      <div style="display:grid;gap:14px;margin-top:14px;">
-        <div style="background:rgba(16,25,51,0.95);border:1px solid var(--border);border-radius:18px;padding:20px;">
-          <div style="font-family:var(--serif);font-size:27px;font-weight:700;">Foundation</div>
-          <div style="font-size:13.5px;color:var(--gold);font-style:italic;margin-bottom:10px;">For the owner who wants control first</div>
-          <div class="build-list">
-            <div class="build-item"><span class="diamond">&#9670;</span><span>One core system: billing, booking, attendance, or fees</span></div>
-            <div class="build-item"><span class="diamond">&#9670;</span><span>Owner, staff, and command views with full audit log</span></div>
-            <div class="build-item"><span class="diamond">&#9670;</span><span>In-person staff training and clean data handover</span></div>
-          </div>
-        </div>
-        <div style="background:linear-gradient(180deg,rgba(244,194,154,0.08),rgba(16,25,51,0.97));border:1px solid var(--gold);border-radius:18px;padding:20px;">
-          <span style="display:inline-block;background:var(--gold);color:#070b19;font-family:var(--mono);font-size:10px;font-weight:700;padding:4px 9px;border-radius:6px;margin-bottom:8px;">BEST BALANCE</span>
-          <div style="font-family:var(--serif);font-size:27px;font-weight:700;">Growth</div>
-          <div style="font-size:13.5px;color:var(--gold);font-style:italic;margin-bottom:10px;">For the owner who wants control and customers</div>
-          <div class="build-list">
-            <div class="build-item"><span class="diamond">&#9670;</span><span>Everything in Foundation + executive brand website</span></div>
-            <div class="build-item"><span class="diamond">&#9670;</span><span>Structured WhatsApp enquiry and booking flow</span></div>
-          </div>
-        </div>
-        <div style="background:rgba(16,25,51,0.95);border:1px solid var(--border);border-radius:18px;padding:20px;">
-          <div style="font-family:var(--serif);font-size:27px;font-weight:700;">Command</div>
-          <div style="font-size:13.5px;color:var(--gold);font-style:italic;margin-bottom:10px;">For the owner who wants it all handled</div>
-          <div class="build-list">
-            <div class="build-item"><span class="diamond">&#9670;</span><span>Everything in Growth + monthly vertical reels &amp; shorts</span></div>
-            <div class="build-item"><span class="diamond">&#9670;</span><span>Ongoing operational care and weekly owner summary</span></div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="block" style="margin-top:34px;">
@@ -285,6 +816,12 @@
         <input type="text" id="fBiz" placeholder="Business name" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:11px;" />
         <input type="text" id="fOwner" placeholder="Your name" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:11px;" />
         <select id="fField" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:11px;"></select>
+        <select id="fPkg" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:11px;">
+          <option value="Bronze">Bronze Tier</option>
+          <option value="Silver">Silver Tier (+Previous)</option>
+          <option value="Golden">Golden Tier (+Previous)</option>
+          <option value="Platinum">Platinum Tier (+Full Suite)</option>
+        </select>
         <input type="text" id="fCity" placeholder="City (e.g. Karachi)" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:11px;" />
         <input type="tel" id="fPhone" placeholder="Your WhatsApp number (03XX XXXXXXX)" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:11px;" />
         <div style="background:var(--bg);border:1px solid var(--border-strong);border-radius:14px;padding:15px;">
@@ -301,6 +838,10 @@
     </section>
   </main>
 
+  <div class="modal-backdrop" id="pkgModal" role="dialog" aria-modal="true" aria-labelledby="modalPkgTitle">
+    <div class="modal-card-3d" id="modalCardBox"></div>
+  </div>
+
   <script>
     (function init3DBackground() {
       const canvas = document.getElementById("bg3dCanvas");
@@ -308,44 +849,69 @@
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
+
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 3.2, 9);
+      camera.position.set(0, 3.0, 10.5);
       camera.lookAt(0, 0, 0);
-      const grid = new THREE.GridHelper(28, 28, 0xf4c29a, 0x22325c);
-      grid.position.y = -2.2;
-      grid.material.opacity = 0.28;
+
+      const grid = new THREE.GridHelper(32, 32, 0xf4c29a, 0x22325c);
+      grid.position.y = -2.4;
+      grid.material.opacity = 0.26;
       grid.material.transparent = true;
       scene.add(grid);
+
+      const buildingsGroup = new THREE.Group();
+      const bldMat = new THREE.MeshBasicMaterial({ color: 0xf4c29a, wireframe: true, transparent: true, opacity: 0.22 });
+      const towerConfigs = [
+        { x: -5.6, z: -3.2, w: 1.3, h: 4.4, d: 1.3 },
+        { x: -3.4, z: -4.4, w: 1.6, h: 6.2, d: 1.5 },
+        { x: -1.1, z: -5.2, w: 1.2, h: 3.6, d: 1.2 },
+        { x: 2.2, z: -4.6, w: 1.7, h: 5.8, d: 1.5 },
+        { x: 4.8, z: -3.4, w: 1.4, h: 4.8, d: 1.4 },
+        { x: 6.8, z: -2.5, w: 1.1, h: 3.2, d: 1.1 }
+      ];
+      towerConfigs.forEach((cfg) => {
+        const geo = new THREE.BoxGeometry(cfg.w, cfg.h, cfg.d);
+        const mesh = new THREE.Mesh(geo, bldMat);
+        mesh.position.set(cfg.x, -2.4 + cfg.h / 2, cfg.z);
+        buildingsGroup.add(mesh);
+      });
+      scene.add(buildingsGroup);
+
       const nodeGeo = new THREE.OctahedronGeometry(0.11, 0);
       const nodeMat = new THREE.MeshBasicMaterial({ color: 0xf4c29a, wireframe: true });
       const nodes = [];
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < 20; i++) {
         const mesh = new THREE.Mesh(nodeGeo, nodeMat);
-        mesh.position.set((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 10);
+        mesh.position.set((Math.random() - 0.5) * 15, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 9);
         nodes.push({ mesh, speed: 0.002 + Math.random() * 0.003, phase: Math.random() * Math.PI * 2 });
         scene.add(mesh);
       }
+
       let targetX = 0, targetY = 0;
       window.addEventListener("pointermove", (e) => {
-        targetX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+        targetX = (e.clientX / window.innerWidth - 0.5) * 1.5;
         targetY = (e.clientY / window.innerHeight - 0.5) * 0.8;
       }, { passive: true });
+
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
+
       let t = 0;
       function animate() {
         requestAnimationFrame(animate);
         t += 0.01;
-        grid.rotation.y = Math.sin(t * 0.25) * 0.08;
+        grid.rotation.y = Math.sin(t * 0.22) * 0.07;
+        buildingsGroup.rotation.y = Math.sin(t * 0.18) * 0.06;
         camera.position.x += (targetX - camera.position.x) * 0.03;
-        camera.position.y += (3.2 - targetY - camera.position.y) * 0.03;
+        camera.position.y += (3.0 - targetY - camera.position.y) * 0.03;
         camera.lookAt(0, 0, 0);
         nodes.forEach((n) => {
-          n.mesh.rotation.y += 0.01;
+          n.mesh.rotation.y += 0.012;
           n.mesh.position.y += Math.sin(t * 1.4 + n.phase) * n.speed;
         });
         renderer.render(scene, camera);
@@ -353,123 +919,186 @@
       animate();
     })();
 
+    const COMMON_ADDONS = [
+      { id: "user_login", label: "Extra User / Desk Login", rateText: "+PKR 3,000 – 5,000 one-time (or +PKR 800/mo)", est: 4000 },
+      { id: "data_import", label: "Old Data / Excel / Register Cleanup & Import", rateText: "+PKR 5,000 – 15,000", est: 8000 },
+      { id: "wa_flow", label: "WhatsApp Enquiry & Follow-Up Flow Setup", rateText: "+PKR 10,000 – 20,000", est: 15000 },
+      { id: "web_page", label: "Executive Brand Landing Page / Mini-Website", rateText: "+PKR 15,000 – 30,000", est: 20000 },
+      { id: "reels_pack", label: "Short Promotional Reels / Video Editing Pack (4–6 clips)", rateText: "+PKR 12,000 – 25,000", est: 18000 },
+      { id: "extra_branch", label: "Extra Branch / Location Setup", rateText: "+PKR 15,000 – 35,000 per branch", est: 20000 }
+    ];
+
     const SECTORS = [
       {
-        code: "SECTOR 01", name: "Real Estate & Builders", tagline: "EVERY PLOT FLAT AND INSTALMENT IN ONE CALM VIEW",
+        code: "SECTOR 01", name: "Real Estate & Property Dealers", tagline: "EVERY PLOT FILE PROPERTY AND INSTALMENT IN ONE CALM VIEW",
         photo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Builders & developers", "Housing schemes", "Property dealers", "Commercial towers"],
-        without: ["Scattered instalment registers across files and WhatsApp chats", "Uncertainty over which plots or flats are truly available vs reserved"],
-        build: ["Live unit inventory (Available / Reserved / Sold)", "Instalment schedule, due dates & digital receipt history", "Buyer enquiry follow-up queue & dealer commission log"],
-        helps: ["Spot overdue instalments before cashflow tightens", "Answer buyer balance questions in seconds from one screen"],
+        cover: ["Real estate & property dealers", "Builders & developers", "Housing schemes", "Installment & file desks"],
+        without: ["Scattered instalment registers across files and WhatsApp chats", "Uncertainty over which plots, files, or balances are pending"],
+        build: ["Plot / file / property basic list & client record", "Token / payment entry, installment schedule & due reminders", "Role-based access, lead pipeline & multi-project / WhatsApp showcase"],
+        helps: ["Spot overdue installments before cashflow tightens", "Answer client balance and file questions in seconds"],
         screens: {
           owner: { kpis: [["Active Units", "184"], ["Sold / Locked", "142"], ["Due This Week", "Rs 4.8M"]], rows: ["Tower A - Penthouse 14: Instalment 8 of 12 cleared", "Block C - Plot 209: Due reminder queued for Friday"] },
           staff: { kpis: [["Site Visits", "19"], ["Tokens Logged", "6"], ["Pending Docs", "3"]], rows: ["Log token receipt or transfer request in under 30 seconds", "Check live unit availability before quoting a buyer"] },
           suraqon: { kpis: [["Ledger Sync", "99.8%"], ["Follow-ups", "24/7"], ["Audit Trail", "Active"]], rows: ["Automated instalment reminder rules verified", "Weekly executive cashflow & unit summary prepared"] }
-        }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 22,000", monthly: "+PKR 3,000/mo", jump:  "Starter Setup", prev: null, items: ["Plot/file/property basic list aur client record", "Token / payment entry aur pending balance view", "1 user login + basic backup"] },
+          { tier: "Silver", price: "PKR 45,000", monthly: "+PKR 5,500/mo", jump: "+PKR 23,000", prev: "Bronze ka sab kuch", items: ["Installment schedule & due reminders", "Expense log + up to 3 logins", "Guided setup walkthrough"] },
+          { tier: "Golden", price: "PKR 85,000", monthly: "+PKR 10,000/mo", jump: "+PKR 40,000", prev: "Silver ka sab kuch", items: ["Role-based access (Owner, Dealer/Agent, Accounts)", "Lead/enquiry pipeline + sheet import help", "Priority support"] },
+          { tier: "Platinum", price: "PKR 150,000", monthly: "+PKR 18,000/mo", jump: "+PKR 65,000", prev: "Golden ka sab kuch", items: ["Multi-branch/project consolidated view", "WhatsApp enquiry capture flow + property showcase web page", "Staff training & ongoing care"] }
+        ]
       },
       {
-        code: "SECTOR 02", name: "Events & Banquet Halls", tagline: "WARM BOOKINGS NO CLASHES EVERY ADVANCE ON RECORD",
-        photo: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Banquet halls & marquees", "Wedding & event planners", "Catering houses"],
-        without: ["Date or shift confusion between sales staff and hall managers", "Unclear balance collection before event day"],
-        build: ["Master date & shift calendar (Day / Evening / Late)", "Advance & balance payment tracker per booking", "Menu, guest count & setup checklist"],
-        helps: ["Zero double-bookings on peak wedding dates", "Clear balance collection before event execution"],
-        screens: {
-          owner: { kpis: [["Booked Dates", "38"], ["Advance Held", "Rs 6.4M"], ["Balance Due", "Rs 2.9M"]], rows: ["Grand Hall - Dec 14 Evening: 70% advance received", "Lawn B - Dec 18 Night: Final menu locked"] },
-          staff: { kpis: [["Today Shifts", "2"], ["Menu Checks", "4"], ["Enquiries", "11"]], rows: ["Verify hall availability before taking a token", "Update guest headcount and table setup notes"] },
-          suraqon: { kpis: [["Clash Guard", "100%"], ["Balance Alerts", "Active"], ["Briefs", "Live"]], rows: ["Advance milestone alerts active 7 days prior", "Client booking brief formatted for WhatsApp"] }
-        }
-      },
-      {
-        code: "SECTOR 03", name: "Schools & Campuses", tagline: "FEES ATTENDANCE AND PARENT UPDATES WITHOUT PAPER CHAOS",
-        photo: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Schools & colleges", "Coaching academies", "IT & skill institutes"],
-        without: ["Manual roll-call sheets taking time to tally and share", "Slow fee follow-ups and scattered admission enquiries"],
-        build: ["Interactive daily student attendance & parent status log", "Monthly fee vouchers, partial payments & defaulter list", "Admissions enquiry & seat allocation tracker"],
-        helps: ["Instant attendance visibility across classes", "Calm, organized fee recovery and parent communication"],
-        screens: {
-          owner: { kpis: [["Fee Collected", "86%"], ["Enrolled", "640"], ["Admissions", "28 Open"]], rows: ["Campus A fee ledger reconciled for current cycle", "Morning roll-call submitted across 18 sections"] },
-          staff: { kpis: [["Class 9-A", "Live"], ["Late / Absent", "Tracked"], ["Vouchers", "Ready"]], rows: ["Interactive roll-call below: toggle Present, Late, or Absent"] },
-          suraqon: { kpis: [["Sync Status", "Live"], ["Fee Reminders", "Scheduled"], ["Reports", "Daily"]], rows: ["Daily attendance & fee summary compiled for principal", "Parent status template ready for dispatch"] }
-        }
-      },
-      {
-        code: "SECTOR 04", name: "Clinics & Healthcare", tagline: "A CALM QUEUE A CLEAR HISTORY FEWER REPEAT QUESTIONS",
-        photo: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Specialist clinics", "Dental & aesthetic centers", "Diagnostic & wellness labs"],
-        without: ["Crowded reception desks and unclear patient turn order", "Forgotten follow-up appointments and manual daily totals"],
-        build: ["Live appointment & token queue display", "Patient visit & follow-up reminder schedule", "Daily consultation, procedure & payout summary"],
-        helps: ["Calmer reception flow with fewer interruptions", "Higher return visits for scheduled follow-ups"],
-        screens: {
-          owner: { kpis: [["Patients Today", "74"], ["Follow-ups", "19"], ["Daily Gross", "Rs 312k"]], rows: ["Evening OPD shift running 8 minutes ahead of schedule", "All diagnostic and procedure slips tallied"] },
-          staff: { kpis: [["In Queue", "7"], ["Next Token", "T-42"], ["Callback", "5"]], rows: ["Call next token and log patient check-in status", "Schedule follow-up reminder before patient exits"] },
-          suraqon: { kpis: [["Queue Flow", "Smooth"], ["Reminders", "Active"], ["Records", "Private"]], rows: ["Patient follow-up queue monitored daily", "End-of-day clinic ledger formatted cleanly"] }
-        }
-      },
-      {
-        code: "SECTOR 05", name: "Retail Marts & Pharmacies", tagline: "FAST BILLING AT THE COUNTER AND A CLEAN CLOSING EVERY NIGHT",
+        code: "SECTOR 02", name: "Marts, POS & Udhaar Khata", tagline: "FAST COUNTER BILLING CLEAR UDHAAR KHATA AND NIGHT CLOSING",
         photo: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Supermarkets & marts", "Pharmacies & medical stores", "Wholesale & distribution"],
-        without: ["Slow counter billing during rush hours and stockouts on fast movers", "Late-night cash and digital payment mismatch"],
-        build: ["Fast item & barcode counter billing", "Low-stock & reorder threshold alerts", "Nightly cash, card & Raast closing sheet"],
-        helps: ["Faster counter lines during peak hours", "Accurate night closing in minutes instead of hours"],
+        cover: ["Marts & kiryana stores", "Retail counters & POS", "Udhaar khata & recovery desks"],
+        without: ["Unrecorded udhaar entries or forgotten partial recoveries", "Slow closing and unclear stock / supplier balances"],
+        build: ["Daily sales/cash entry & customer udhaar khata", "Partial recovery tracking, item/stock & daily expense log", "Cashier/Manager/Owner roles, low-stock & multi-counter view"],
+        helps: ["Recover pending udhaar cleanly with clear balances", "Close counter cash and stock faster every night"],
         screens: {
-          owner: { kpis: [["Net Sales", "Rs 485k"], ["Low Stock", "9 Items"], ["Closing Diff", "Rs 0"]], rows: ["Cash + Raast + Card match verified for closing", "Top 15 fast-moving SKUs restocked before evening rush"] },
-          staff: { kpis: [["Bills Issued", "218"], ["Avg Checkout", "24s"], ["Returns", "2"]], rows: ["Scan/select items, apply discount rule, print/share bill", "Submit shift cash & digital total at counter close"] },
-          suraqon: { kpis: [["Inventory Sync", "Live"], ["Reorder List", "Ready"], ["Backup", "Yours"]], rows: ["Low-stock alert list generated for supplier order", "Daily margin and payment channel split recorded"] }
-        }
+          owner: { kpis: [["Net Sales", "Rs 485k"], ["Udhaar Due", "Rs 94k"], ["Closing Diff", "Rs 0"]], rows: ["Cash + digital match verified for closing", "Overdue customer udhaar list organized for follow-up"] },
+          staff: { kpis: [["Bills Issued", "218"], ["Udhaar Logged", "14"], ["Low Stock", "9"]], rows: ["Record cash sale or udhaar entry cleanly at counter", "Log partial recovery and daily store expenses"] },
+          suraqon: { kpis: [["Ledger Sync", "Live"], ["Backup", "Yours"], ["Summary", "Daily"]], rows: ["Daily sales, udhaar & expense summary structured", "Opening data and role permissions verified"] }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 18,000", monthly: "+PKR 2,500/mo", jump: "Starter Setup", prev: null, items: ["Daily sales/cash entry aur customer udhaar khata", "Pending udhaar balance list + 1 user login"] },
+          { tier: "Silver", price: "PKR 35,000", monthly: "+PKR 4,500/mo", jump: "+PKR 17,000", prev: "Bronze ka sab kuch", items: ["Partial payment/recovery tracking", "Item/stock basic log + daily expense entry", "Up to 3 logins"] },
+          { tier: "Golden", price: "PKR 68,000", monthly: "+PKR 8,000/mo", jump: "+PKR 33,000", prev: "Silver ka sab kuch", items: ["Cashier vs. Manager/Owner roles", "Low-stock & overdue recovery view", "Opening data import + priority support"] },
+          { tier: "Platinum", price: "PKR 125,000", monthly: "+PKR 15,000/mo", jump: "+PKR 57,000", prev: "Golden ka sab kuch", items: ["Multi-counter/branch view", "Supplier/khata summary + local delivery/order tracking", "Staff training & support"] }
+        ]
       },
       {
-        code: "SECTOR 06", name: "Web Platforms & Vertical Reels", tagline: "A WEBSITE THAT LOOKS LIKE YOUR BUSINESS AND REELS THAT BRING PEOPLE IN",
+        code: "SECTOR 03", name: "Schools & Coaching Setups", tagline: "FEES DEFAULTER LISTS ADMISSIONS AND CAMPUS CLARITY",
+        photo: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=85",
+        cover: ["Schools & colleges", "Coaching centers & academies", "Multi-campus institutes"],
+        without: ["Manual fee registers and unclear defaulter lists by class", "Scattered admission enquiries and slow collection totals"],
+        build: ["Student list, monthly/term fee & pending dues view", "Partial fee & defaulter list by class + expense log", "Principal/Fee Desk/Accounts roles, enquiry flow & multi-campus"],
+        helps: ["Track fee collection and class-wise dues effortlessly", "Keep admissions and campus records organized"],
+        screens: {
+          owner: { kpis: [["Fee Collected", "86%"], ["Enrolled", "640"], ["Admissions", "28 Open"]], rows: ["Campus fee ledger reconciled for current cycle", "Class-wise defaulter and pending dues view updated"] },
+          staff: { kpis: [["Class 9-A", "Live"], ["Late / Absent", "Tracked"], ["Fee Desk", "Active"]], rows: ["Interactive roll-call below: toggle Present, Late, or Absent"] },
+          suraqon: { kpis: [["Sync Status", "Live"], ["Import Ready", "Verified"], ["Reports", "Daily"]], rows: ["Daily fee collection and enquiry summary ready", "Role permissions configured for desk & accounts"] }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 22,000", monthly: "+PKR 3,000/mo", jump: "Starter Setup", prev: null, items: ["Student list, monthly/term fee entry, aur pending fee/dues view", "1 user login + daily collection summary"] },
+          { tier: "Silver", price: "PKR 42,000", monthly: "+PKR 5,000/mo", jump: "+PKR 20,000", prev: "Bronze ka sab kuch", items: ["Partial fee & defaulter list by class", "Daily expense log + up to 3 logins", "Staff walkthrough"] },
+          { tier: "Golden", price: "PKR 78,000", monthly: "+PKR 9,500/mo", jump: "+PKR 36,000", prev: "Silver ka sab kuch", items: ["Role-based logins (Principal/Owner, Fee Desk, Accounts)", "Admission enquiry log + student list import", "Priority support"] },
+          { tier: "Platinum", price: "PKR 140,000", monthly: "+PKR 17,000/mo", jump: "+PKR 62,000", prev: "Golden ka sab kuch", items: ["Admission enquiry page/flow + multi-campus/branch view", "Tuck/stationery ledger add-on", "Staff training & support"] }
+        ]
+      },
+      {
+        code: "SECTOR 04", name: "Clinics & Healthcare Setups", tagline: "PATIENT TOKENS FOLLOW-UPS APPOINTMENTS AND CALM CARE",
+        photo: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85",
+        cover: ["Clinics & consultants", "Dental & specialty setups", "Multi-doctor & health centers"],
+        without: ["Crowded reception desks and missed patient follow-ups", "Unclear daily visit collections and pending balances"],
+        build: ["Patient/token log, visit fee & daily collection total", "Appointment/follow-up list, dues & clinic expense entry", "Doctor/Admin/Reception roles, WhatsApp flow & reels pack"],
+        helps: ["Smooth patient flow and higher follow-up consistency", "Clear daily clinic totals with private records"],
+        screens: {
+          owner: { kpis: [["Patients Today", "74"], ["Follow-ups", "19"], ["Daily Gross", "Rs 312k"]], rows: ["OPD shift running smoothly with clear token order", "All consultation and procedure fees tallied"] },
+          staff: { kpis: [["In Queue", "7"], ["Next Token", "T-42"], ["Follow-ups", "5"]], rows: ["Log patient token, visit fee, and next follow-up date", "Record clinic expenses cleanly at shift close"] },
+          suraqon: { kpis: [["Queue Flow", "Smooth"], ["Reminders", "Active"], ["Records", "Private"]], rows: ["Appointment & follow-up reminders structured", "Daily clinic ledger and summary formatted"] }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 20,000", monthly: "+PKR 2,800/mo", jump: "Starter Setup", prev: null, items: ["Patient/token log, visit fee entry, aur daily collection total", "1 user login + basic record backup"] },
+          { tier: "Silver", price: "PKR 40,000", monthly: "+PKR 4,800/mo", jump: "+PKR 20,000", prev: "Bronze ka sab kuch", items: ["Appointment/follow-up list + pending dues/balance log", "Clinic expense entry + up to 3 logins"] },
+          { tier: "Golden", price: "PKR 75,000", monthly: "+PKR 9,000/mo", jump: "+PKR 35,000", prev: "Silver ka sab kuch", items: ["Doctor/Admin/Reception roles + patient visit history", "WhatsApp appointment/enquiry flow", "Priority support"] },
+          { tier: "Platinum", price: "PKR 135,000", monthly: "+PKR 16,000/mo", jump: "+PKR 60,000", prev: "Golden ka sab kuch", items: ["Clinic info/booking web presence + multi-doctor/branch view", "Monthly promo/awareness reels pack", "Dedicated support"] }
+        ]
+      },
+      {
+        code: "SECTOR 05", name: "Cloud SaaS & Workspaces", tagline: "STRUCTURED WORKSPACES SUBSCRIPTIONS PIPELINES AND CLIENT PORTALS",
         photo: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Executive brand websites", "Lead & booking funnels", "Reels, Shorts & TikTok production"],
-        without: ["Generic templates that do not match the seriousness of your brand", "Views without structured WhatsApp leads or follow-up"],
-        build: ["Custom executive web platform & landing pages", "Qualified WhatsApp brief & booking funnel", "Monthly vertical video / reel production system"],
-        helps: ["Stronger authority when serious clients check you online", "Turning attention into structured business enquiries"],
+        cover: ["SaaS & software teams", "Agencies & client workspaces", "Subscription & service desks"],
+        without: ["Scattered tasks, missed invoice dues, and ad-hoc trial follow-ups", "Unclear team permissions and client status visibility"],
+        build: ["Core workspace record/task/billing setup & status summary", "Client/subscription/invoice due tracking & team expense log", "Role-based permissions, lead/trial pipeline & landing page"],
+        helps: ["Keep recurring renewals, tasks, and leads moving on schedule", "Give teams and clients a structured, calm workspace"],
         screens: {
-          owner: { kpis: [["Qualified Briefs", "34"], ["Reels Published", "16"], ["Response Avg", "6m"]], rows: ["12 high-intent WhatsApp briefs captured this week", "Executive landing page and funnel live and fast"] },
-          staff: { kpis: [["New Leads", "8"], ["Booked Calls", "5"], ["Drafts", "3"]], rows: ["Review incoming brief details before replying", "Track shoot and edit status for weekly reels"] },
-          suraqon: { kpis: [["Funnel Health", "Optimal"], ["Content Cadence", "On Track"], ["Analytics", "Clear"]], rows: ["Lead capture form and WhatsApp routing verified", "Weekly reel hooks and performance notes compiled"] }
-        }
+          owner: { kpis: [["Active Clients", "58"], ["Invoices Due", "9"], ["Pipeline", "24 Leads"]], rows: ["Subscription renewals and due invoices tracked clearly", "Team tasks and trial follow-ups aligned for the week"] },
+          staff: { kpis: [["Open Tasks", "17"], ["Trials Active", "11"], ["Exports", "Ready"]], rows: ["Update task status, client notes, and invoice milestones", "Import or export structured CSV/sheet records cleanly"] },
+          suraqon: { kpis: [["Workflow", "Synced"], ["Funnel", "Active"], ["Care", "Ongoing"]], rows: ["Lead capture and follow-up stages verified", "Walkthrough videos and client portal views structured"] }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 20,000", monthly: "+PKR 2,800/mo", jump: "Starter Setup", prev: null, items: ["Core workspace record/task/billing setup + daily status summary", "1 user login + structured data export"] },
+          { tier: "Silver", price: "PKR 38,000", monthly: "+PKR 4,500/mo", jump: "+PKR 18,000", prev: "Bronze ka sab kuch", items: ["Client/subscription/invoice due tracking", "Team expense log + up to 3 logins", "Guided onboarding"] },
+          { tier: "Golden", price: "PKR 72,000", monthly: "+PKR 8,500/mo", jump: "+PKR 34,000", prev: "Silver ka sab kuch", items: ["Role-based team permissions", "Lead/trial follow-up pipeline + CSV/sheet import", "Priority support"] },
+          { tier: "Platinum", price: "PKR 130,000", monthly: "+PKR 15,500/mo", jump: "+PKR 58,000", prev: "Golden ka sab kuch", items: ["Landing page & lead capture flow", "Multi-team/client portal view + product walkthrough short videos", "Ongoing care"] }
+        ]
       },
       {
-        code: "SECTOR 07", name: "Gyms Fitness & Sports Clubs", tagline: "MEMBERSHIPS THAT RENEW ON TIME AND MEMBERS WHO STAY",
+        code: "SECTOR 06", name: "Salons, Gyms & Wellness Studios", tagline: "RENEWALS BOOKINGS CLIENT TRACKING AND STUDIO GROWTH",
         photo: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Gyms & strength studios", "Sports & fitness clubs", "Padel & turf courts"],
-        without: ["Forgotten membership expiry dates and awkward front-desk reminders", "Unbooked court or session slots sitting idle"],
-        build: ["Membership expiry, freeze & renewal tracker", "Court / training slot booking schedule", "Active member & trainer attendance log"],
-        helps: ["More on-time renewals with polite advance reminders", "Better utilization of courts, trainers, and peak hours"],
+        cover: ["Salons & grooming studios", "Gyms & fitness clubs", "Wellness & sports studios"],
+        without: ["Forgotten membership/package renewals and pending balances", "Unorganized bookings and missed client follow-ups"],
+        build: ["Daily service/membership collection & client/member list", "Renewal/due membership & pending balance + expense log", "Staff roles, booking follow-up, web booking & promo reels"],
+        helps: ["Improve renewal follow-ups and booking consistency", "Keep daily studio cash and balances crystal clear"],
         screens: {
-          owner: { kpis: [["Active Members", "310"], ["Renewals Due", "14"], ["Slot Fill", "84%"]], rows: ["Monthly membership renewals up 18% this month", "Evening court slots 84% booked across peak hours"] },
-          staff: { kpis: [["Check-ins", "96"], ["Expiring 3d", "5"], ["Court Bookings", "12"]], rows: ["Confirm member status at desk and log slot bookings", "Send friendly renewal reminder ahead of expiry"] },
-          suraqon: { kpis: [["Renewal Flow", "Automated"], ["Schedule", "Synced"], ["Summary", "Weekly"]], rows: ["Expiry reminder sequence running smoothly", "Member retention and court utilization report ready"] }
-        }
+          owner: { kpis: [["Active Members", "310"], ["Renewals Due", "14"], ["Daily Cash", "Rs 148k"]], rows: ["Membership and package renewals tracked with due dates", "Daily studio service and expense entries reconciled"] },
+          staff: { kpis: [["Bookings", "22"], ["Check-ins", "64"], ["Follow-ups", "9"]], rows: ["Confirm appointments/memberships and pending balances", "Log daily expenses and client enquiry follow-ups"] },
+          suraqon: { kpis: [["Booking Flow", "Live"], ["Reels Pack", "Scheduled"], ["Summary", "Weekly"]], rows: ["Booking link and enquiry follow-up workflow active", "Short-form promo edits aligned with studio offers"] }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 18,000", monthly: "+PKR 2,500/mo", jump: "Starter Setup", prev: null, items: ["Daily service/membership collection + client/member list", "1 user login + end-of-day cash total"] },
+          { tier: "Silver", price: "PKR 35,000", monthly: "+PKR 4,200/mo", jump: "+PKR 17,000", prev: "Bronze ka sab kuch", items: ["Renewal/due membership & pending balance tracker", "Expense log + up to 3 logins"] },
+          { tier: "Golden", price: "PKR 65,000", monthly: "+PKR 7,800/mo", jump: "+PKR 30,000", prev: "Silver ka sab kuch", items: ["Front-desk/stylist/trainer/owner roles", "Booking & enquiry follow-up flow + client import", "Priority support"] },
+          { tier: "Platinum", price: "PKR 120,000", monthly: "+PKR 14,500/mo", jump: "+PKR 55,000", prev: "Golden ka sab kuch", items: ["Service/package web page + booking link", "Monthly short-form reels/promo edits", "Multi-chair/branch view"] }
+        ]
       },
       {
-        code: "SECTOR 08", name: "Logistics Delivery & Fleet", tagline: "EVERY PARCEL RIDER AND VEHICLE ACCOUNTED FOR",
+        code: "SECTOR 07", name: "Events, Halls & Hospitality", tagline: "EVENT DATES ADVANCES VENDOR CHECKLISTS AND SHOWCASE FLOW",
+        photo: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
+        cover: ["Event venues & banquet halls", "Hospitality & catering setups", "Multi-hall & event managers"],
+        without: ["Date clashes or unclear advance and final balance records", "Vendor/event expenses tracked separately from booking ledgers"],
+        build: ["Event/booking calendar log, advance & balance due list", "Checklist/vendor & event expense log + payment reminders", "Manager/Booking/Accounts roles, enquiry pipeline & showcase page"],
+        helps: ["Keep event dates, advances, and balances organized", "Coordinate vendors and enquiries without last-minute confusion"],
+        screens: {
+          owner: { kpis: [["Booked Dates", "38"], ["Advance Held", "Rs 6.4M"], ["Balance Due", "Rs 2.9M"]], rows: ["Upcoming event calendar and payment balances reviewed", "Vendor and event expense log updated per booking"] },
+          staff: { kpis: [["Enquiries", "11"], ["Reminders", "6"], ["Checklists", "4"]], rows: ["Check date availability and log advance/balance updates", "Track vendor checklists and final payment reminders"] },
+          suraqon: { kpis: [["Pipeline", "Active"], ["Showcase", "Live"], ["Reports", "Clear"]], rows: ["Date-availability and balance reports structured", "WhatsApp enquiry flow and highlight edits ready"] }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 22,000", monthly: "+PKR 3,000/mo", jump: "Starter Setup", prev: null, items: ["Event/booking calendar log, advance payment entry, aur balance due list", "1 user login + daily booking/cash summary"] },
+          { tier: "Silver", price: "PKR 42,000", monthly: "+PKR 5,000/mo", jump: "+PKR 20,000", prev: "Bronze ka sab kuch", items: ["Checklist/vendor & event expense log", "Final payment reminder tracker + up to 3 logins"] },
+          { tier: "Golden", price: "PKR 78,000", monthly: "+PKR 9,500/mo", jump: "+PKR 36,000", prev: "Silver ka sab kuch", items: ["Manager/Booking/Accounts roles + event enquiry pipeline", "Date-availability & balance reports + priority support"] },
+          { tier: "Platinum", price: "PKR 140,000", monthly: "+PKR 17,000/mo", jump: "+PKR 62,000", prev: "Golden ka sab kuch", items: ["Venue/event showcase page + WhatsApp enquiry flow", "Highlight/promo video edits + multi-hall view"] }
+        ]
+      },
+      {
+        code: "SECTOR 08", name: "Wholesale, Trading & Supply", tagline: "DISPATCHES BUYER KHATA OVERDUE TRACKING AND WAREHOUSE CLARITY",
         photo: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Courier & local delivery", "Transport & commercial fleet", "Warehouses & dispatch hubs"],
-        without: ["Delayed COD cash handover at night and unclear dispatch status", "Missed vehicle service intervals causing breakdowns"],
-        build: ["Rider / vehicle dispatch & delivery status log", "COD cash & digital collection reconciliation", "Fleet service & document expiry reminders"],
-        helps: ["Complete end-of-day cash accountability", "Fewer route delays and unexpected vehicle downtime"],
+        cover: ["Wholesale distributors", "Trading & supply houses", "Godown & route operations"],
+        without: ["Delayed buyer settlements and scattered dispatch/transport logs", "Unclear stock movement across godowns or sales routes"],
+        build: ["Order/dispatch log, buyer khata/balance & daily collection", "Partial settlement, overdue buyer & transport expense log", "Sales/Godown/Accounts roles, stock summary & B2B catalogue"],
+        helps: ["Track overdue buyer balances and dispatches cleanly", "Monitor stock movement and trading collections in one place"],
         screens: {
-          owner: { kpis: [["Dispatched", "412"], ["COD Settled", "97%"], ["Fleet Active", "16/17"]], rows: ["All evening rider COD bags reconciled to zero gap", "1 vehicle scheduled for routine service tomorrow"] },
-          staff: { kpis: [["Out on Route", "64"], ["Returned", "348"], ["Exceptions", "4"]], rows: ["Mark delivered, rescheduled, or returned parcels", "Record rider cash handover before shift sign-off"] },
-          suraqon: { kpis: [["Dispatch Log", "Live"], ["COD Audit", "Verified"], ["Alerts", "Active"]], rows: ["Exception list flagged for same-day resolution", "Fleet maintenance reminders scheduled"] }
-        }
+          owner: { kpis: [["Dispatches", "128"], ["Buyer Due", "Rs 1.8M"], ["Collections", "Rs 740k"]], rows: ["Daily dispatch and buyer balance ledger reconciled", "Overdue buyer accounts and transport expenses reviewed"] },
+          staff: { kpis: [["Orders Logged", "34"], ["Stock Items", "420"], ["Imports", "Ready"]], rows: ["Record dispatch orders, partial settlements, and expenses", "Check stock movement and buyer balances quickly"] },
+          suraqon: { kpis: [["B2B Flow", "Active"], ["Warehouse", "Synced"], ["Support", "Dedicated"]], rows: ["Stock movement and buyer/item sheet data organized", "B2B catalogue and wholesale enquiry flow configured"] }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 20,000", monthly: "+PKR 2,800/mo", jump: "Starter Setup", prev: null, items: ["Order/dispatch log, buyer khata/balance, aur daily collection total", "1 user login + basic backup"] },
+          { tier: "Silver", price: "PKR 40,000", monthly: "+PKR 4,800/mo", jump: "+PKR 20,000", prev: "Bronze ka sab kuch", items: ["Partial settlement & overdue buyer tracking", "Transport/operating expense log + up to 3 logins"] },
+          { tier: "Golden", price: "PKR 75,000", monthly: "+PKR 9,000/mo", jump: "+PKR 35,000", prev: "Silver ka sab kuch", items: ["Sales/Godown/Accounts roles + stock/item movement summary", "Buyer/item sheet import + priority support"] },
+          { tier: "Platinum", price: "PKR 135,000", monthly: "+PKR 16,000/mo", jump: "+PKR 60,000", prev: "Golden ka sab kuch", items: ["B2B catalogue/enquiry page + wholesale order/enquiry flow", "Multi-warehouse/route summary + dedicated support"] }
+        ]
       },
       {
-        code: "SECTOR 09", name: "Restaurants Cafes & Cloud Kitchens", tagline: "ORDERS FLOWING FROM TABLE TO KITCHEN TO BILL WITHOUT SHOUTING",
+        code: "SECTOR 09", name: "Growth, Web & Enquiry Suite", tagline: "WEB PRESENCE WHATSAPP LEADS SHORT REELS AND GROWTH SYSTEMS",
         photo: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85",
-        cover: ["Restaurants & cafes", "Cloud kitchens & takeaway", "Bakeries & dessert bars"],
-        without: ["Misread order slips, slow table turnover, and unclear daily profit", "Discounts or wastage going unnoticed until month-end"],
-        build: ["Dine-in, takeaway & delivery order flow", "Kitchen ticket status & table turnover view", "Daily sales, wastage & net margin snapshot"],
-        helps: ["Faster service and fewer kitchen order mistakes", "Clear view of daily net earnings after food cost"],
+        cover: ["Brand websites & funnels", "WhatsApp lead & enquiry setups", "Short-form reels & growth bundles"],
+        without: ["Traffic or reel views without structured WhatsApp lead capture", "Disconnected website, follow-up, and booking workflows"],
+        build: ["Single-page business presence & direct enquiry setup", "Structured WhatsApp enquiry/lead tracking & initial copy", "Multi-section website, reel edits & web+booking+reels bundle"],
+        helps: ["Turn business visibility into organized enquiries and bookings", "Combine web presence, follow-up, and content in one suite"],
         screens: {
-          owner: { kpis: [["Daily Orders", "265"], ["Avg Prep Time", "11m"], ["Net Margin", "29%"]], rows: ["Dinner rush cleared with zero missed kitchen tickets", "High-margin items highlighted for weekend menu"] },
-          staff: { kpis: [["Active Tables", "9"], ["Kitchen Queue", "5"], ["Bills Open", "3"]], rows: ["Send clean order tickets to kitchen and split bills fast", "Log wastage or comped items with reason"] },
-          suraqon:  { kpis: [["Order Flow", "Synced"], ["Cost Track", "Active"], ["Closing", "Automated"]], rows: ["Nightly sales, channel split, and wastage logged", "Top-selling items and peak hour summary ready"] }
-        }
+          owner: { kpis: [["Leads Logged", "46"], ["Reels / Mo", "16"], ["Response", "Fast"]], rows: ["Structured WhatsApp enquiries tracked without chat clutter", "Brand pages and monthly short-video edits aligned"] },
+          staff: { kpis: [["New Briefs", "9"], ["Follow-ups", "7"], ["Drafts", "4"]], rows: ["Track incoming leads and update follow-up status cleanly", "Coordinate initial copy, booking links, and reel drafts"] },
+          suraqon: { kpis: [["Suite Status", "Live"], ["Reporting", "Monthly"], ["Care", "Dedicated"]], rows: ["Enquiry workflow and booking bundle verified", "Recurring reels and monthly growth reporting structured"] }
+        },
+        packages: [
+          { tier: "Bronze", price: "PKR 25,000", monthly: "+PKR 3,500/mo", jump: "Starter Setup", prev: null, items: ["Clean single-page business/service presence + direct enquiry/contact setup", "1 admin login + mobile-ready layout"] },
+          { tier: "Silver", price: "PKR 48,000", monthly: "+PKR 6,000/mo", jump: "+PKR 23,000", prev: "Bronze ka sab kuch", items: ["Structured WhatsApp enquiry & lead tracking sheet/view", "Up to 3 logins + initial content/copy setup"] },
+          { tier: "Golden", price: "PKR 90,000", monthly: "+PKR 11,000/mo", jump: "+PKR 42,000", prev: "Silver ka sab kuch", items: ["Multi-section brand website + lead follow-up workflow", "Monthly short-video/reel edits + priority support"] },
+          { tier: "Platinum", price: "PKR 160,000", monthly: "+PKR 19,000/mo", jump: "+PKR 70,000", prev: "Golden ka sab kuch", items: ["Full web + enquiry + client/booking system bundle", "Recurring monthly reels & growth reporting + dedicated care"] }
+        ]
       }
     ];
 
@@ -480,38 +1109,69 @@
       { id: "STU-104", name: "Ayesha Noor (Class 9-A)", status: "P" }
     ];
 
-    let activeIdx = 0, activeMode = "build", activeView = "owner";
+    let activeIdx = 0;
+    let activeMode = "build";
+    let activeView = "owner";
+    let selectedTier = "Bronze";
+    const selectedAddonIds = new Set();
+
     const leaks = ["missed enquiries", "money leaks", "register mistakes", "double bookings"];
     let lIdx = 0;
     setInterval(() => {
       lIdx = (lIdx + 1) % leaks.length;
-      document.getElementById("rotatingLeak").textContent = leaks[lIdx];
+      const el = document.getElementById("rotatingLeak");
+      if (el) el.textContent = leaks[lIdx];
     }, 2800);
 
+    function parsePKRNumber(str) {
+      const m = String(str || "").match(/[\d,]+/);
+      return m ? parseInt(m[0].replace(/,/g, ""), 10) : 0;
+    }
+
+    function formatPKR(num) {
+      return "PKR " + Number(num || 0).toLocaleString("en-US");
+    }
+
     function renderPills() {
-      const row = document.getElementById("sectorPills"), sel = document.getElementById("fField");
-      row.innerHTML = ""; sel.innerHTML = "";
+      const row = document.getElementById("sectorPills");
+      const sel = document.getElementById("fField");
+      row.innerHTML = "";
+      sel.innerHTML = "";
       SECTORS.forEach((s, i) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "sector-pill" + (i === activeIdx ? " active" : "");
         b.innerHTML = `<span>0${i + 1}</span><span>${s.name}</span>`;
         b.onclick = () => {
-          activeIdx = i; sel.value = s.name;
-          renderPills(); renderSector(); updateBrief();
+          activeIdx = i;
+          sel.value = s.name;
+          renderPills();
+          renderSector();
+          renderPackages();
+          updateBrief();
           b.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
         };
         row.appendChild(b);
+
         const o = document.createElement("option");
-        o.value = s.name; o.textContent = s.name; sel.appendChild(o);
+        o.value = s.name;
+        o.textContent = s.name;
+        sel.appendChild(o);
       });
       sel.value = SECTORS[activeIdx].name;
     }
 
-    document.getElementById("pillPrevBtn").onclick = () => document.getElementById("sectorPills").scrollBy({ left: -240, behavior: "smooth" });
-    document.getElementById("pillNextBtn").onclick = () => document.getElementById("sectorPills").scrollBy({ left: 240, behavior: "smooth" });
+    document.getElementById("pillPrevBtn").onclick = () => {
+      document.getElementById("sectorPills").scrollBy({ left: -240, behavior: "smooth" });
+    };
+    document.getElementById("pillNextBtn").onclick = () => {
+      document.getElementById("sectorPills").scrollBy({ left: 240, behavior: "smooth" });
+    };
 
-    function setAttendanceStatus(idx, st) { ATTENDANCE_STUDENTS[idx].status = st; renderSector(); }
+    function setAttendanceStatus(idx, st) {
+      ATTENDANCE_STUDENTS[idx].status = st;
+      renderSector();
+    }
 
     function renderSector() {
       const s = SECTORS[activeIdx];
@@ -519,6 +1179,7 @@
       document.getElementById("sectorCode").textContent = s.code;
       document.getElementById("sectorName").textContent = s.name;
       document.getElementById("sectorTagline").textContent = s.tagline;
+      document.getElementById("pkgSectorTitle").textContent = s.name;
 
       const panel = document.getElementById("modePanel");
       if (activeMode === "build") {
@@ -568,9 +1229,148 @@
           ${attendanceBlock}
         `;
         panel.querySelectorAll(".view-btn").forEach(vb => {
-          vb.onclick = () => { activeView = vb.dataset.view; renderSector(); };
+          vb.onclick = () => {
+            activeView = vb.dataset.view;
+            renderSector();
+          };
         });
       }
+    }
+
+    function openPackageModal(pkg) {
+      const s = SECTORS[activeIdx];
+      const baseNum = parsePKRNumber(pkg.price);
+      const m50 = formatPKR(Math.round(baseNum * 0.5));
+      const m30 = formatPKR(Math.round(baseNum * 0.3));
+      const m20 = formatPKR(Math.round(baseNum * 0.2));
+      const box = document.getElementById("modalCardBox");
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <span class="pkg-tier-pill">${s.code} • ${pkg.tier.toUpperCase()}</span>
+          <button type="button" id="closePkgModalBtn" style="background:rgba(244,194,154,0.12);border:1px solid var(--border-strong);color:var(--gold);padding:5px 10px;border-radius:8px;cursor:pointer;font-family:var(--mono);font-size:12px;">✕ Close</button>
+        </div>
+        <h3 id="modalPkgTitle" style="font-family:var(--serif);font-size:30px;font-weight:700;">${s.name} — ${pkg.tier}</h3>
+        <div style="font-family:var(--mono);font-size:16px;color:var(--gold);margin:6px 0 12px;">${pkg.price} <span style="font-size:12px;color:var(--muted);">(${pkg.monthly})</span></div>
+        ${pkg.prev ? `<div class="pkg-prev-note" style="margin-bottom:12px;">Includes <strong>${pkg.prev}</strong> + new features below:</div>` : ""}
+        <div class="pkg-features" style="margin-bottom:14px;">
+          ${pkg.items.map(it => `<div class="pkg-feat"><span class="diamond">&#9670;</span><span>${it}</span></div>`).join("")}
+        </div>
+        <div style="background:rgba(7,11,25,0.75);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;font-family:var(--mono);font-size:11.5px;color:#dce3f5;">
+          50/30/20 Milestones: 50% (${m50}) • 30% (${m30}) • 20% (${m20})
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="modalChoosePkgBtn" style="flex:1;">Select ${pkg.tier} for Brief</button>
+          <a href="#brief" class="btn-secondary" id="modalGoBriefBtn">Go to Brief</a>
+        </div>
+      `;
+      document.getElementById("pkgModal").classList.add("open");
+      document.getElementById("closePkgModalBtn").onclick = () => document.getElementById("pkgModal").classList.remove("open");
+      document.getElementById("modalChoosePkgBtn").onclick = () => {
+        selectedTier = pkg.tier;
+        document.getElementById("fPkg").value = pkg.tier;
+        document.getElementById("pkgModal").classList.remove("open");
+        renderPackages();
+        updateBrief();
+      };
+      document.getElementById("modalGoBriefBtn").onclick = () => {
+        selectedTier = pkg.tier;
+        document.getElementById("fPkg").value = pkg.tier;
+        document.getElementById("pkgModal").classList.remove("open");
+        renderPackages();
+        updateBrief();
+      };
+    }
+
+    document.getElementById("pkgModal").addEventListener("click", (e) => {
+      if (e.target.id === "pkgModal") e.currentTarget.classList.remove("open");
+    });
+
+    function renderPackages() {
+      const s = SECTORS[activeIdx];
+      const grid = document.getElementById("packageGrid");
+      grid.innerHTML = "";
+
+      s.packages.forEach((pkg, idx) => {
+        const card = document.createElement("div");
+        const isSelected = selectedTier === pkg.tier;
+        const isFeatured = pkg.tier === "Golden" || pkg.tier === "Platinum";
+        card.className = "pkg-card-3d" + (isFeatured ? " featured" : "") + (isSelected ? " selected-pkg" : "");
+        card.style.animationDelay = (idx * 0.05) + "s";
+
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="pkg-tier-pill">${pkg.tier}</span>
+              <span style="font-family:var(--mono);font-size:11px;color:var(--gold);">${pkg.jump}</span>
+            </div>
+            <div class="pkg-price-main">${pkg.price}</div>
+            <div class="pkg-price-sub">${pkg.monthly}</div>
+            ${pkg.prev ? `<div class="pkg-prev-note" style="margin-top:10px;"><strong>${pkg.prev}</strong> + Add-On / Upgrade:</div>` : `<div class="pkg-prev-note" style="margin-top:10px;">Core Starter Foundation:</div>`}
+            <div class="pkg-features" style="margin-top:10px;">
+              ${pkg.items.map(it => `<div class="pkg-feat"><span class="diamond">&#9670;</span><span>${it}</span></div>`).join("")}
+            </div>
+          </div>
+          <div style="display:grid;gap:8px;">
+            <button type="button" class="pkg-select-btn">${isSelected ? "✓ Selected (" + pkg.tier + ")" : "Select " + pkg.tier}</button>
+            <button type="button" class="btn-secondary pkg-popup-btn" style="padding:8px 12px;font-size:12px;">3D Details &amp; 50/30/20 Pop-Up</button>
+          </div>
+        `;
+
+        card.querySelector(".pkg-select-btn").onclick = (ev) => {
+          ev.stopPropagation();
+          selectedTier = pkg.tier;
+          document.getElementById("fPkg").value = pkg.tier;
+          renderPackages();
+          updateBrief();
+        };
+
+        card.querySelector(".pkg-popup-btn").onclick = (ev) => {
+          ev.stopPropagation();
+          openPackageModal(pkg);
+        };
+
+        card.onclick = () => openPackageModal(pkg);
+        grid.appendChild(card);
+      });
+
+      renderCommonAddons();
+    }
+
+    function renderCommonAddons() {
+      const list = document.getElementById("commonAddonsList");
+      list.innerHTML = "";
+      COMMON_ADDONS.forEach((ad) => {
+        const checked = selectedAddonIds.has(ad.id);
+        const row = document.createElement("div");
+        row.className = "addon-row" + (checked ? " checked" : "");
+        row.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input type="checkbox" ${checked ? "checked" : ""} aria-label="${ad.label}" style="accent-color:#f4c29a;width:16px;height:16px;cursor:pointer;" />
+            <span class="addon-title">${ad.label}</span>
+          </div>
+          <span class="addon-rate">${ad.rateText}</span>
+        `;
+        row.onclick = () => {
+          if (selectedAddonIds.has(ad.id)) selectedAddonIds.delete(ad.id);
+          else selectedAddonIds.add(ad.id);
+          renderCommonAddons();
+          updateBrief();
+        };
+        list.appendChild(row);
+      });
+
+      const s = SECTORS[activeIdx];
+      const pkgObj = s.packages.find(p => p.tier === selectedTier) || s.packages[0];
+      const pkgPriceNum = parsePKRNumber(pkgObj.price);
+      let addonEstTotal = 0;
+      selectedAddonIds.forEach((id) => {
+        const found = COMMON_ADDONS.find(x => x.id === id);
+        if (found) addonEstTotal += found.est;
+      });
+      const combinedEst = pkgPriceNum + addonEstTotal;
+      document.getElementById("selectedPkgSummary").textContent =
+        `${pkgObj.tier} (${pkgObj.price} ${pkgObj.monthly})` +
+        (selectedAddonIds.size > 0 ? ` + ${selectedAddonIds.size} Add-On(s) ≈ ${formatPKR(combinedEst)} est.` : "");
     }
 
     document.querySelectorAll(".mode-tab").forEach(btn => {
@@ -583,7 +1383,8 @@
     });
 
     function renderCompare(mode) {
-      const btnBefore = document.getElementById("btnBefore"), btnWith = document.getElementById("btnWith");
+      const btnBefore = document.getElementById("btnBefore");
+      const btnWith = document.getElementById("btnWith");
       if (mode === "before") {
         btnBefore.style.background = "var(--gold)"; btnBefore.style.color = "#070b19";
         btnWith.style.background = "transparent"; btnWith.style.color = "var(--muted)";
@@ -607,13 +1408,14 @@
 
     const FAQS = [
       ["Do we need to buy expensive new machines?", "No. Everything is designed around the phones, tablets, or computers your team already uses."],
+      ["How do Bronze, Silver, Golden & Platinum work?", "Each higher tier includes everything from the tier below it plus added capabilities, roles, or growth tools for that sector."],
       ["Who owns our business data and records?", "You do. 100% of your data, customer lists, and ledgers belong to your business."],
-      ["How does payment work?", "Milestone-based (50 / 30 / 20) as progress is delivered, with written scope agreed upfront."],
-      ["Will our staff know how to use it?", "Yes. We keep workflows simple and train your staff directly in plain language."]
+      ["How does payment work?", "Milestone-based (50 / 30 / 20) as progress is delivered, with written scope agreed upfront."]
     ];
 
     function renderFAQ() {
-      const box = document.getElementById("faqBox"); box.innerHTML = "";
+      const box = document.getElementById("faqBox");
+      box.innerHTML = "";
       FAQS.forEach(([q, a]) => {
         const item = document.createElement("div");
         item.style.cssText = "background:rgba(16,25,51,0.95);border:1px solid var(--border);border-radius:14px;padding:14px 16px;cursor:pointer;";
@@ -626,18 +1428,38 @@
       });
     }
 
-    ["fBiz", "fOwner", "fField", "fCity", "fPhone"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateBrief);
-      document.getElementById(id).addEventListener("change", updateBrief);
+    ["fBiz", "fOwner", "fField", "fPkg", "fCity", "fPhone"].forEach(id => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        if (id === "fPkg") {
+          selectedTier = e.target.value;
+          renderPackages();
+        }
+        updateBrief();
+      });
+      document.getElementById(id).addEventListener("change", (e) => {
+        if (id === "fPkg") {
+          selectedTier = e.target.value;
+          renderPackages();
+        }
+        updateBrief();
+      });
     });
 
     function updateBrief() {
       const biz = document.getElementById("fBiz").value.trim() || "{business}";
       const owner = document.getElementById("fOwner").value.trim() || "{name}";
       const field = document.getElementById("fField").value;
+      const tier = document.getElementById("fPkg").value || selectedTier;
+      const s = SECTORS.find(x => x.name === field) || SECTORS[activeIdx];
+      const pkgObj = s.packages.find(p => p.tier === tier) || s.packages[0];
       const city = document.getElementById("fCity").value.trim() || "{city}";
       const phone = document.getElementById("fPhone").value.trim() || "{number}";
-      const text = `Hello Suraqon team,\nBusiness: ${biz}\nOwner: ${owner}\nField: ${field}\nCity: ${city}\nWhatsApp: ${phone}\nTerms: No new hardware, 50/30/20 milestones, 100% data ownership.`;
+      const chosenAddons = Array.from(selectedAddonIds).map(id => {
+        const f = COMMON_ADDONS.find(x => x.id === id);
+        return f ? f.label : id;
+      });
+      const addonsLine = chosenAddons.length ? `\nAdd-Ons: ${chosenAddons.join(", ")}` : "";
+      const text = `Hello Suraqon team,\nBusiness: ${biz}\nOwner: ${owner}\nField: ${field}\nPackage: ${pkgObj.tier} (${pkgObj.price} ${pkgObj.monthly})${addonsLine}\nCity: ${city}\nWhatsApp: ${phone}\nTerms: No new hardware, 50/30/20 milestones, 100% data ownership.`;
       document.getElementById("briefOutput").textContent = text;
       document.getElementById("waBtn").href = "https://wa.me/923231224080?text=" + encodeURIComponent(text);
     }
@@ -649,10 +1471,12 @@
       });
     };
 
-    renderPills(); renderSector(); renderCompare("before"); renderFAQ(); updateBrief();
+    renderPills();
+    renderSector();
+    renderPackages();
+    renderCompare("before");
+    renderFAQ();
+    updateBrief();
   </script>
 </body>
 </html>
-
-            
-    
