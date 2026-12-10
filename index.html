@@ -3,9 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SURAQON — A Private Command & Growth House</title>
+  <title>SURAQON SYSTEMS — Business Automation, POS, Real Estate & Growth Systems</title>
+  <meta name="google-site-verification" content="JbweSd3whM2Vx9wYt3CfRoiRB9OrZ62A8kjVK4WcOz8" />
+  <meta name="description" content="SURAQON SYSTEMS builds business management systems, POS & udhaar khata, real estate & property ledgers, school & coaching fee/attendance workflows, clinic queues, gym/salon booking, wholesale tracking, business websites, and short-form reels." />
+  <meta name="keywords" content="Suraqon Systems, business automation, business management software, POS system, udhaar khata software, real estate management, property dealer ledger, school fee system, coaching management, clinic queue system, gym membership tracker, salon booking system, banquet event booking, wholesale inventory software, business website, reels and shorts production, Karachi business systems" />
+  <meta name="author" content="SURAQON SYSTEMS" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://suraqon.github.io/Suraqon-systems/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SURAQON SYSTEMS" />
+  <meta property="og:title" content="SURAQON SYSTEMS — A Private Command & Growth House" />
+  <meta property="og:description" content="Quiet operational systems, executive visibility, and growth workflows for real estate, POS & udhaar khata, schools, clinics, gyms, events, wholesale, web, and reels." />
+  <meta property="og:url" content="https://suraqon.github.io/Suraqon-systems/" />
+  <meta property="og:image" content="https://suraqon.github.io/Suraqon-systems/logo.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SURAQON SYSTEMS — A Private Command & Growth House" />
+  <meta name="twitter:description" content="Business systems, role-based dashboards, websites, and growth workflows across 9 practical business sectors." />
+  <meta name="twitter:image" content="https://suraqon.github.io/Suraqon-systems/logo.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f4c29a'/%3E%3Cstop offset='100%25' stop-color='%23c88d60'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b19' stroke='%23f4c29a' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='url(%23g)' font-family='monospace' font-weight='700' font-size='26'%3ESQ%3C/text%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-    <meta name="google-site-verification" content="JbweSd3whM2Vx9wYt3CfRoiRB9OrZ62A8kjVK4WcOz8" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -34,456 +54,82 @@
       line-height: 1.55;
       overflow-x: hidden;
     }
-    #bg3dCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
+    #bg3dCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .ambient-glow {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
       background:
         radial-gradient(circle at 82% 14%, rgba(244, 194, 154, 0.08), transparent 44%),
         radial-gradient(circle at 16% 42%, rgba(36, 62, 130, 0.16), transparent 50%),
         linear-gradient(180deg, rgba(7, 11, 25, 0.56) 0%, rgba(7, 11, 25, 0.8) 55%, rgba(7, 11, 25, 0.94) 100%);
     }
-    .wrap {
-      position: relative;
-      z-index: 2;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 18px 104px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(7, 11, 25, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 13px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .wrap { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 0 18px 104px; }
+    header { position: sticky; top: 0; z-index: 30; background: rgba(7, 11, 25, 0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 720px; margin: 0 auto; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; }
     .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--gold), #c88d60);
-      color: #070b19;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-    }
-    .brand-name {
-      font-family: var(--mono);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-    }
-    .header-tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--gold);
-      border: 1px solid var(--border-strong);
-      background: rgba(244, 194, 154, 0.08);
-      padding: 6px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.08em;
-    }
+    .brand-logo { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; object-fit: cover; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+    .brand-name { font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: 0.2em; }
+    .header-tag { font-family: var(--mono); font-size: 11px; color: var(--gold); border: 1px solid var(--border-strong); background: rgba(244, 194, 154, 0.08); padding: 6px 12px; border-radius: 999px; letter-spacing: 0.08em; }
     .hero { padding: 34px 0 24px; }
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(38px, 8vw, 54px);
-      line-height: 1.05;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    .hero-subline {
-      font-size: 17px;
-      font-weight: 500;
-      color: #e2e7f5;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .leak-pill {
-      background: rgba(244, 194, 154, 0.13);
-      border: 1px solid var(--border-strong);
-      color: var(--gold);
-      padding: 3px 11px;
-      border-radius: 8px;
-      font-style: italic;
-      font-family: var(--serif);
-      font-size: 19px;
-    }
-    .hero-desc {
-      color: var(--muted);
-      font-size: 14.5px;
-      max-width: 600px;
-      margin-bottom: 22px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px;
-      margin-bottom: 24px;
-    }
-    .btn-primary {
-      background: var(--gold);
-      color: #070b19;
-      border: 1px solid var(--gold);
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-secondary {
-      background: rgba(16, 25, 51, 0.85);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      padding: 13px 20px;
-      border-radius: 12px;
-      font-weight: 500;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .command-ribbon {
-      background: linear-gradient(135deg, rgba(16, 25, 51, 0.94), rgba(10, 16, 34, 0.98));
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .metric-box {
-      padding: 6px 8px;
-      border-left: 2px solid rgba(244, 194, 154, 0.35);
-    }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: inline-flex; align-items: center; gap: 8px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    h1 { font-family: var(--serif); font-size: clamp(38px, 8vw, 54px); line-height: 1.05; font-weight: 700; margin-bottom: 14px; }
+    .hero-subline { font-size: 17px; font-weight: 500; color: #e2e7f5; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .leak-pill { background: rgba(244, 194, 154, 0.13); border: 1px solid var(--border-strong); color: var(--gold); padding: 3px 11px; border-radius: 8px; font-style: italic; font-family: var(--serif); font-size: 19px; }
+    .hero-desc { color: var(--muted); font-size: 14.5px; max-width: 600px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 24px; }
+    .btn-primary { background: var(--gold); color: #070b19; border: 1px solid var(--gold); padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-secondary { background: rgba(16, 25, 51, 0.85); color: var(--text); border: 1px solid var(--border-strong); padding: 13px 20px; border-radius: 12px; font-weight: 500; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .command-ribbon { background: linear-gradient(135deg, rgba(16, 25, 51, 0.94), rgba(10, 16, 34, 0.98)); border: 1px solid var(--border-strong); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .metric-box { padding: 6px 8px; border-left: 2px solid rgba(244, 194, 154, 0.35); }
     .metric-box:first-child { border-left: none; }
-    .metric-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-    .metric-val {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--gold);
-      margin-top: 2px;
-    }
-    .section-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 28px 0 11px;
-    }
-    .pills-row {
-      display: flex;
-      gap: 9px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .pills-row::-webkit-scrollbar { display: none; }
-    .sector-pill {
-      flex: 0 0 auto;
-      background: rgba(16, 25, 51, 0.92);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .sector-pill.active {
-      background: var(--gold);
-      color: #070b19;
-      border-color: var(--gold);
-      font-weight: 600;
-    }
-    .trust-card {
-      margin-top: 14px;
-      background: rgba(16, 25, 51, 0.86);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px 18px;
-    }
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13.5px;
-      color: #e6ebf7;
-    }
-    .trust-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-    }
-    .showcase-card {
-      margin-top: 18px;
-      background: rgba(16, 25, 51, 0.95);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
-    }
-    .photo-stage {
-      position: relative;
-      height: 255px;
-      width: 100%;
-      overflow: hidden;
-      background: #0a1022;
-    }
-    .photo-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: contrast(1.06) brightness(0.9);
-      animation: slowKenBurns 18s ease-in-out infinite alternate;
-    }
-    @keyframes slowKenBurns {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.07) translate(-1%, -1%); }
-    }
-    .photo-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7, 11, 25, 0.24) 0%, rgba(16, 25, 51, 0.98) 100%);
-    }
-    .photo-badges {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .badge-tag {
-      background: rgba(7, 11, 25, 0.84);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-strong);
-      color: var(--gold);
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 8px;
-    }
-    .badge-live {
-      background: rgba(7, 11, 25, 0.84);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(61, 214, 140, 0.38);
-      color: var(--green);
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .metric-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .metric-val { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--gold); margin-top: 2px; }
+    .section-head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 28px 0 11px; }
+    .section-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .scroll-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .scroll-arrow { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border-strong); background: rgba(16, 25, 51, 0.92); color: var(--gold); font-family: var(--mono); font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .scroll-arrow:hover { background: rgba(244, 194, 154, 0.16); }
+    .sector-strip-wrap { position: relative; display: flex; align-items: center; gap: 8px; }
+    .pills-row { display: flex; flex-wrap: nowrap; gap: 9px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: rgba(244, 194, 154, 0.45) rgba(13, 20, 40, 0.6); flex: 1; }
+    .pills-row::-webkit-scrollbar { height: 5px; }
+    .pills-row::-webkit-scrollbar-track { background: rgba(13, 20, 40, 0.6); border-radius: 999px; }
+    .pills-row::-webkit-scrollbar-thumb { background: rgba(244, 194, 154, 0.48); border-radius: 999px; }
+    .sector-pill { flex: 0 0 auto; white-space: nowrap; background: rgba(16, 25, 51, 0.92); border: 1px solid var(--border); color: var(--text); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .sector-pill.active { background: var(--gold); color: #070b19; border-color: var(--gold); font-weight: 600; }
+    .trust-card { margin-top: 14px; background: rgba(16, 25, 51, 0.86); border: 1px solid var(--border); border-radius: 16px; padding: 15px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 18px; }
+    .trust-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: #e6ebf7; }
+    .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .showcase-card { margin-top: 18px; background: rgba(16, 25, 51, 0.95); border: 1px solid var(--border-strong); border-radius: 20px; overflow: hidden; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45); }
+    .photo-stage { position: relative; height: 255px; width: 100%; overflow: hidden; background: #0a1022; }
+    .photo-stage img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.06) brightness(0.9); animation: slowKenBurns 18s ease-in-out infinite alternate; }
+    @keyframes slowKenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.07) translate(-1%, -1%); } }
+    .photo-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 11, 25, 0.24) 0%, rgba(16, 25, 51, 0.98) 100%); }
+    .photo-badges { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .badge-tag { background: rgba(7, 11, 25, 0.84); backdrop-filter: blur(8px); border: 1px solid var(--border-strong); color: var(--gold); font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 8px; }
+    .badge-live { background: rgba(7, 11, 25, 0.84); backdrop-filter: blur(8px); border: 1px solid rgba(61, 214, 140, 0.38); color: var(--green); font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; }
     .showcase-body { padding: 18px 20px 20px; }
-    .showcase-title {
-      font-family: var(--serif);
-      font-size: 30px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-    .showcase-tagline {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-top: 6px;
-    }
-    .mode-tabs {
-      margin-top: 18px;
-      background: rgba(13, 20, 40, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-    }
-    .mode-tab {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 11px 8px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .mode-tab.active {
-      background: var(--gold);
-      color: #070b19;
-    }
-    .mode-panel {
-      margin-top: 14px;
-      background: rgba(16, 25, 51, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .panel-subhead {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .cover-chip {
-      background: rgba(244, 194, 154, 0.08);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
+    .showcase-title { font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1.15; }
+    .showcase-tagline { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold); margin-top: 6px; }
+    .mode-tabs { margin-top: 18px; background: rgba(13, 20, 40, 0.94); border: 1px solid var(--border); border-radius: 14px; padding: 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .mode-tab { background: transparent; border: none; color: var(--muted); padding: 11px 8px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .mode-tab.active { background: var(--gold); color: #070b19; }
+    .mode-panel { margin-top: 14px; background: rgba(16, 25, 51, 0.94); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .panel-subhead { font-family: var(--mono); font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .cover-chip { background: rgba(244, 194, 154, 0.08); border: 1px solid var(--border); font-size: 12.5px; padding: 6px 12px; border-radius: 999px; }
     .build-list { display: grid; gap: 10px; }
-    .build-item {
-      background: rgba(7, 11, 25, 0.64);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 13.5px;
-    }
+    .build-item { background: rgba(7, 11, 25, 0.64); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; }
     .diamond { color: var(--gold); font-size: 12px; margin-top: 2px; }
-    .view-switch {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: rgba(7, 11, 25, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 14px;
-    }
-    .view-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 9px 6px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .view-btn.active {
-      background: rgba(244, 194, 154, 0.16);
-      color: var(--gold);
-      border: 1px solid var(--border-strong);
-    }
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .kpi-box {
-      background: rgba(7, 11, 25, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 10px;
-      text-align: center;
-    }
+    .view-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(7, 11, 25, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+    .view-btn { background: transparent; border: none; color: var(--muted); padding: 9px 6px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .view-btn.active { background: rgba(244, 194, 154, 0.16); color: var(--gold); border: 1px solid var(--border-strong); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .kpi-box { background: rgba(7, 11, 25, 0.72); border: 1px solid var(--border); border-radius: 12px; padding: 11px 10px; text-align: center; }
     .kpi-lbl { font-size: 11px; color: var(--muted); }
     .kpi-num { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--gold); margin-top: 3px; }
-    .att-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(7, 11, 25, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      gap: 10px;
-      font-size: 13px;
-    }
+    .att-row { display: flex; justify-content: space-between; align-items: center; background: rgba(7, 11, 25, 0.65); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; margin-top: 8px; gap: 10px; font-size: 13px; }
     .att-actions { display: flex; gap: 6px; }
-    .att-btn {
-      background: rgba(16, 25, 51, 0.9);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 5px 8px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
+    .att-btn { background: rgba(16, 25, 51, 0.9); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 5px 8px; border-radius: 7px; cursor: pointer; }
     .att-btn.active-p { background: rgba(61, 214, 140, 0.2); color: var(--green); border-color: var(--green); }
     .att-btn.active-l { background: rgba(244, 194, 154, 0.2); color: var(--gold); border-color: var(--gold); }
     .att-btn.active-a { background: rgba(255, 107, 107, 0.2); color: var(--red); border-color: var(--red); }
@@ -496,8 +142,17 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-mark">SQ</div>
-        <div class="brand-name">SURAQON</div>
+        <svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="SURAQON SYSTEMS Logo">
+          <defs>
+            <linearGradient id="sqGoldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f4c29a" />
+              <stop offset="100%" stop-color="#c88d60" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="#0d1428" stroke="url(#sqGoldGrad)" stroke-width="2.5" />
+          <path d="M20 22h20M20 32h16M24 42h18" stroke="url(#sqGoldGrad)" stroke-width="3.2" stroke-linecap="round" />
+        </svg>
+        <div class="brand-name">SURAQON SYSTEMS</div>
       </div>
       <div class="header-tag">EXECUTIVE COMMAND</div>
     </div>
@@ -505,7 +160,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow"><span class="live-dot"></span><span>A PRIVATE COMMAND &amp; GROWTH HOUSE</span></div>
+      <div class="eyebrow"><span class="live-dot"></span><span>SURAQON SYSTEMS — A PRIVATE COMMAND &amp; GROWTH HOUSE</span></div>
       <h1>Your business in safe hands</h1>
       <div class="hero-subline"><span>We quietly stop</span><span class="leak-pill" id="rotatingLeak">missed enquiries</span></div>
       <p class="hero-desc">We sit with you, learn how your day really runs, and build the quiet systems and executive visibility that make it run better. No new machines to buy. No jargon. Your records stay yours.</p>
@@ -521,8 +176,16 @@
     </section>
 
     <section id="sectors">
-      <div class="section-label">TAP YOUR BUSINESS</div>
-      <div class="pills-row" id="sectorPills"></div>
+      <div class="section-head-row">
+        <div class="section-label" style="margin:0;">TAP YOUR BUSINESS (01 — 09)</div>
+        <div class="scroll-controls" aria-label="Scroll sectors">
+          <button type="button" class="scroll-arrow" id="pillPrevBtn" title="Previous sectors">&#8592;</button>
+          <button type="button" class="scroll-arrow" id="pillNextBtn" title="Next sectors">&#8594;</button>
+        </div>
+      </div>
+      <div class="sector-strip-wrap">
+        <div class="pills-row" id="sectorPills"></div>
+      </div>
 
       <div class="trust-card">
         <div class="trust-item"><span class="trust-dot"></span><span>Works on phones you already own</span></div>
@@ -554,7 +217,8 @@
 
       <div class="mode-panel" id="modePanel"></div>
     </section>
-        <section class="block" style="margin-top:34px;">
+
+    <section class="block" style="margin-top:34px;">
       <div class="section-label">YOUR EVENING BACK</div>
       <h2 class="block-title" style="font-family:var(--serif);font-size:32px;line-height:1.15;margin-bottom:8px;">The same day <em style="color:var(--gold);font-style:italic;">before and after</em></h2>
       <p class="block-sub" style="color:var(--muted);font-size:14px;margin-bottom:16px;">Switch between the two and see how the end of an ordinary working day changes.</p>
@@ -565,7 +229,7 @@
       <div id="compareCard" style="background:rgba(16,25,51,0.95);border:1px solid var(--border-strong);border-radius:18px;padding:20px;"></div>
     </section>
 
-    <section class="block" style="margin-top:34px;">
+    <section class="block" style ="margin-top:34px;">
       <div class="section-label">WHERE TO BEGIN</div>
       <h2 class="block-title" style="font-family:var(--serif);font-size:32px;line-height:1.15;margin-bottom:8px;">Start where it <em style="color:var(--gold);font-style:italic;">hurts most</em></h2>
       <div style="display:grid;gap:14px;margin-top:14px;">
@@ -610,7 +274,7 @@
       <div style="display:grid;gap:12px;margin-bottom:16px;">
         <div style="background:rgba(16,25,51,0.95);border:1px solid rgba(61,214,140,0.35);border-radius:16px;padding:15px;">
           <div style="font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:8px;font-weight:700;">HOW WE CONNECT</div>
-          <div style="font-size:13px;color:#e6ebf7;">Structured brief below, WhatsApp brief or scheduled 15-minute call, and written scope before payment.</div>
+          <div style="font-size:13px;color:#e6ebf7;">Structured brief below, WhatsApp brief on 03231224080 or scheduled 15-minute call, and written scope before payment.</div>
         </div>
         <div style="background:rgba(16,25,51,0.95);border:1px solid rgba(255,107,107,0.35);border-radius:16px;padding:15px;">
           <div style="font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:8px;font-weight:700;">HOW WE DO NOT CONNECT</div>
@@ -644,44 +308,34 @@
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
-
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
       camera.position.set(0, 3.2, 9);
       camera.lookAt(0, 0, 0);
-
       const grid = new THREE.GridHelper(28, 28, 0xf4c29a, 0x22325c);
       grid.position.y = -2.2;
       grid.material.opacity = 0.28;
       grid.material.transparent = true;
       scene.add(grid);
-
       const nodeGeo = new THREE.OctahedronGeometry(0.11, 0);
       const nodeMat = new THREE.MeshBasicMaterial({ color: 0xf4c29a, wireframe: true });
       const nodes = [];
       for (let i = 0; i < 22; i++) {
         const mesh = new THREE.Mesh(nodeGeo, nodeMat);
-        mesh.position.set(
-          (Math.random() - 0.5) * 14,
-          (Math.random() - 0.5) * 6,
-          (Math.random() - 0.5) * 10
-        );
+        mesh.position.set((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 10);
         nodes.push({ mesh, speed: 0.002 + Math.random() * 0.003, phase: Math.random() * Math.PI * 2 });
         scene.add(mesh);
       }
-
       let targetX = 0, targetY = 0;
       window.addEventListener("pointermove", (e) => {
         targetX = (e.clientX / window.innerWidth - 0.5) * 1.4;
         targetY = (e.clientY / window.innerHeight - 0.5) * 0.8;
       }, { passive: true });
-
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
-
       let t = 0;
       function animate() {
         requestAnimationFrame(animate);
@@ -701,9 +355,7 @@
 
     const SECTORS = [
       {
-        code: "SECTOR 01",
-        name: "Real Estate & Builders",
-        tagline: "EVERY PLOT FLAT AND INSTALMENT IN ONE CALM VIEW",
+        code: "SECTOR 01", name: "Real Estate & Builders", tagline: "EVERY PLOT FLAT AND INSTALMENT IN ONE CALM VIEW",
         photo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85",
         cover: ["Builders & developers", "Housing schemes", "Property dealers", "Commercial towers"],
         without: ["Scattered instalment registers across files and WhatsApp chats", "Uncertainty over which plots or flats are truly available vs reserved"],
@@ -716,9 +368,7 @@
         }
       },
       {
-        code: "SECTOR 02",
-        name: "Events & Banquet Halls",
-        tagline: "WARM BOOKINGS NO CLASHES EVERY ADVANCE ON RECORD",
+        code: "SECTOR 02", name: "Events & Banquet Halls", tagline: "WARM BOOKINGS NO CLASHES EVERY ADVANCE ON RECORD",
         photo: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
         cover: ["Banquet halls & marquees", "Wedding & event planners", "Catering houses"],
         without: ["Date or shift confusion between sales staff and hall managers", "Unclear balance collection before event day"],
@@ -731,9 +381,7 @@
         }
       },
       {
-        code: "SECTOR 03",
-        name: "Schools & Campuses",
-        tagline: "FEES ATTENDANCE AND PARENT UPDATES WITHOUT PAPER CHAOS",
+        code: "SECTOR 03", name: "Schools & Campuses", tagline: "FEES ATTENDANCE AND PARENT UPDATES WITHOUT PAPER CHAOS",
         photo: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=85",
         cover: ["Schools & colleges", "Coaching academies", "IT & skill institutes"],
         without: ["Manual roll-call sheets taking time to tally and share", "Slow fee follow-ups and scattered admission enquiries"],
@@ -746,9 +394,7 @@
         }
       },
       {
-        code: "SECTOR 04",
-        name: "Clinics & Healthcare",
-        tagline: "A CALM QUEUE A CLEAR HISTORY FEWER REPEAT QUESTIONS",
+        code: "SECTOR 04", name: "Clinics & Healthcare", tagline: "A CALM QUEUE A CLEAR HISTORY FEWER REPEAT QUESTIONS",
         photo: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85",
         cover: ["Specialist clinics", "Dental & aesthetic centers", "Diagnostic & wellness labs"],
         without: ["Crowded reception desks and unclear patient turn order", "Forgotten follow-up appointments and manual daily totals"],
@@ -761,9 +407,7 @@
         }
       },
       {
-        code: "SECTOR 05",
-        name: "Retail Marts & Pharmacies",
-        tagline: "FAST BILLING AT THE COUNTER AND A CLEAN CLOSING EVERY NIGHT",
+        code: "SECTOR 05", name: "Retail Marts & Pharmacies", tagline: "FAST BILLING AT THE COUNTER AND A CLEAN CLOSING EVERY NIGHT",
         photo: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1400&q=85",
         cover: ["Supermarkets & marts", "Pharmacies & medical stores", "Wholesale & distribution"],
         without: ["Slow counter billing during rush hours and stockouts on fast movers", "Late-night cash and digital payment mismatch"],
@@ -776,9 +420,7 @@
         }
       },
       {
-        code: "SECTOR 06",
-        name: "Web Platforms & Vertical Reels",
-        tagline: "A WEBSITE THAT LOOKS LIKE YOUR BUSINESS AND REELS THAT BRING PEOPLE IN",
+        code: "SECTOR 06", name: "Web Platforms & Vertical Reels", tagline: "A WEBSITE THAT LOOKS LIKE YOUR BUSINESS AND REELS THAT BRING PEOPLE IN",
         photo: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
         cover: ["Executive brand websites", "Lead & booking funnels", "Reels, Shorts & TikTok production"],
         without: ["Generic templates that do not match the seriousness of your brand", "Views without structured WhatsApp leads or follow-up"],
@@ -791,9 +433,7 @@
         }
       },
       {
-        code: "SECTOR 07",
-        name: "Gyms Fitness & Sports Clubs",
-        tagline: "MEMBERSHIPS THAT RENEW ON TIME AND MEMBERS WHO STAY",
+        code: "SECTOR 07", name: "Gyms Fitness & Sports Clubs", tagline: "MEMBERSHIPS THAT RENEW ON TIME AND MEMBERS WHO STAY",
         photo: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85",
         cover: ["Gyms & strength studios", "Sports & fitness clubs", "Padel & turf courts"],
         without: ["Forgotten membership expiry dates and awkward front-desk reminders", "Unbooked court or session slots sitting idle"],
@@ -801,14 +441,12 @@
         helps: ["More on-time renewals with polite advance reminders", "Better utilization of courts, trainers, and peak hours"],
         screens: {
           owner: { kpis: [["Active Members", "310"], ["Renewals Due", "14"], ["Slot Fill", "84%"]], rows: ["Monthly membership renewals up 18% this month", "Evening court slots 84% booked across peak hours"] },
-          staff:  { kpis: [["Check-ins", "96"], ["Expiring 3d", "5"], ["Court Bookings", "12"]], rows: ["Confirm member status at desk and log slot bookings", "Send friendly renewal reminder ahead of expiry"] },
+          staff: { kpis: [["Check-ins", "96"], ["Expiring 3d", "5"], ["Court Bookings", "12"]], rows: ["Confirm member status at desk and log slot bookings", "Send friendly renewal reminder ahead of expiry"] },
           suraqon: { kpis: [["Renewal Flow", "Automated"], ["Schedule", "Synced"], ["Summary", "Weekly"]], rows: ["Expiry reminder sequence running smoothly", "Member retention and court utilization report ready"] }
         }
       },
       {
-        code: "SECTOR 08",
-        name: "Logistics Delivery & Fleet",
-        tagline: "EVERY PARCEL RIDER AND VEHICLE ACCOUNTED FOR",
+        code: "SECTOR 08", name: "Logistics Delivery & Fleet", tagline: "EVERY PARCEL RIDER AND VEHICLE ACCOUNTED FOR",
         photo: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85",
         cover: ["Courier & local delivery", "Transport & commercial fleet", "Warehouses & dispatch hubs"],
         without: ["Delayed COD cash handover at night and unclear dispatch status", "Missed vehicle service intervals causing breakdowns"],
@@ -821,9 +459,7 @@
         }
       },
       {
-        code: "SECTOR 09",
-        name: "Restaurants Cafes & Cloud Kitchens",
-        tagline: "ORDERS FLOWING FROM TABLE TO KITCHEN TO BILL WITHOUT SHOUTING",
+        code: "SECTOR 09", name: "Restaurants Cafes & Cloud Kitchens", tagline: "ORDERS FLOWING FROM TABLE TO KITCHEN TO BILL WITHOUT SHOUTING",
         photo: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85",
         cover: ["Restaurants & cafes", "Cloud kitchens & takeaway", "Bakeries & dessert bars"],
         without: ["Misread order slips, slow table turnover, and unclear daily profit", "Discounts or wastage going unnoticed until month-end"],
@@ -832,7 +468,7 @@
         screens: {
           owner: { kpis: [["Daily Orders", "265"], ["Avg Prep Time", "11m"], ["Net Margin", "29%"]], rows: ["Dinner rush cleared with zero missed kitchen tickets", "High-margin items highlighted for weekend menu"] },
           staff: { kpis: [["Active Tables", "9"], ["Kitchen Queue", "5"], ["Bills Open", "3"]], rows: ["Send clean order tickets to kitchen and split bills fast", "Log wastage or comped items with reason"] },
-          suraqon: { kpis: [["Order Flow", "Synced"], ["Cost Track", "Active"], ["Closing", "Automated"]], rows: ["Nightly sales, channel split, and wastage logged", "Top-selling items and peak hour summary ready"] }
+          suraqon:  { kpis: [["Order Flow", "Synced"], ["Cost Track", "Active"], ["Closing", "Automated"]], rows: ["Nightly sales, channel split, and wastage logged", "Top-selling items and peak hour summary ready"] }
         }
       }
     ];
@@ -844,10 +480,7 @@
       { id: "STU-104", name: "Ayesha Noor (Class 9-A)", status: "P" }
     ];
 
-    let activeIdx = 0;
-    let activeMode = "build";
-    let activeView = "owner";
-
+    let activeIdx = 0, activeMode = "build", activeView = "owner";
     const leaks = ["missed enquiries", "money leaks", "register mistakes", "double bookings"];
     let lIdx = 0;
     setInterval(() => {
@@ -856,36 +489,29 @@
     }, 2800);
 
     function renderPills() {
-      const row = document.getElementById("sectorPills");
-      const sel = document.getElementById("fField");
-      row.innerHTML = "";
-      sel.innerHTML = "";
+      const row = document.getElementById("sectorPills"), sel = document.getElementById("fField");
+      row.innerHTML = ""; sel.innerHTML = "";
       SECTORS.forEach((s, i) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "sector-pill" + (i === activeIdx ? " active" : "");
         b.innerHTML = `<span>0${i + 1}</span><span>${s.name}</span>`;
         b.onclick = () => {
-          activeIdx = i;
-          sel.value = s.name;
-          renderPills();
-          renderSector();
-          updateBrief();
+          activeIdx = i; sel.value = s.name;
+          renderPills(); renderSector(); updateBrief();
+          b.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
         };
         row.appendChild(b);
-
         const o = document.createElement("option");
-        o.value = s.name;
-        o.textContent = s.name;
-        sel.appendChild(o);
+        o.value = s.name; o.textContent = s.name; sel.appendChild(o);
       });
       sel.value = SECTORS[activeIdx].name;
     }
 
-    function setAttendanceStatus(idx, st) {
-      ATTENDANCE_STUDENTS[idx].status = st;
-      renderSector();
-    }
+    document.getElementById("pillPrevBtn").onclick = () => document.getElementById("sectorPills").scrollBy({ left: -240, behavior: "smooth" });
+    document.getElementById("pillNextBtn").onclick = () => document.getElementById("sectorPills").scrollBy({ left: 240, behavior: "smooth" });
+
+    function setAttendanceStatus(idx, st) { ATTENDANCE_STUDENTS[idx].status = st; renderSector(); }
 
     function renderSector() {
       const s = SECTORS[activeIdx];
@@ -914,7 +540,6 @@
         const pCount = ATTENDANCE_STUDENTS.filter(x => x.status === "P").length;
         const lCount = ATTENDANCE_STUDENTS.filter(x => x.status === "L").length;
         const aCount = ATTENDANCE_STUDENTS.filter(x => x.status === "A").length;
-
         const attendanceBlock = activeIdx === 2 ? `
           <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
             <div class="panel-subhead">INTERACTIVE CAMPUS ATTENDANCE SYSTEM (${pCount} Present / ${lCount} Late / ${aCount} Absent)</div>
@@ -938,20 +563,12 @@
             <button type="button" class="view-btn ${activeView === "staff" ? "active" : ""}" data-view="staff">Staff view</button>
             <button type="button" class="view-btn ${activeView === "suraqon" ? "active" : ""}" data-view="suraqon">Suraqon view</button>
           </div>
-          <div class="kpi-strip">
-            ${viewData.kpis.map(k => `<div class="kpi-box"><div class="kpi-lbl">${k[0]}</div><div class="kpi-num">${k[1]}</div></div>`).join("")}
-          </div>
-          <div class="build-list">
-            ${viewData.rows.map(r => `<div class="build-item"><span class="diamond">&#9670;</span><span>${r}</span></div>`).join("")}
-          </div>
+          <div class="kpi-strip">${viewData.kpis.map(k => `<div class="kpi-box"><div class="kpi-lbl">${k[0]}</div><div class="kpi-num">${k[1]}</div></div>`).join("")}</div>
+          <div class="build-list">${viewData.rows.map(r => `<div class="build-item"><span class="diamond">&#9670;</span><span>${r}</span></div>`).join("")}</div>
           ${attendanceBlock}
         `;
-
         panel.querySelectorAll(".view-btn").forEach(vb => {
-          vb.onclick = () => {
-            activeView = vb.dataset.view;
-            renderSector();
-          };
+          vb.onclick = () => { activeView = vb.dataset.view; renderSector(); };
         });
       }
     }
@@ -966,23 +583,18 @@
     });
 
     function renderCompare(mode) {
-      const btnBefore = document.getElementById("btnBefore");
-      const btnWith = document.getElementById("btnWith");
+      const btnBefore = document.getElementById("btnBefore"), btnWith = document.getElementById("btnWith");
       if (mode === "before") {
-        btnBefore.style.background = "var(--gold)";
-        btnBefore.style.color = "#070b19";
-        btnWith.style.background = "transparent";
-        btnWith.style.color = "var(--muted)";
+        btnBefore.style.background = "var(--gold)"; btnBefore.style.color = "#070b19";
+        btnWith.style.background = "transparent"; btnWith.style.color = "var(--muted)";
         document.getElementById("compareCard").innerHTML = `
           <div style="font-family:var(--mono);font-size:28px;font-weight:700;color:var(--gold);margin-bottom:8px;">9:40 PM</div>
           <p style="color:var(--muted);margin-bottom:10px;">Still checking registers, chats, and mismatched totals after closing hours.</p>
           <div style="font-size:13px;color:#dce3f5;">Enquiries sit unanswered overnight and staff ask repeated questions by phone.</div>
         `;
       } else {
-        btnWith.style.background = "var(--gold)";
-        btnWith.style.color = "#070b19";
-        btnBefore.style.background = "transparent";
-        btnBefore.style.color = "var(--muted)";
+        btnWith.style.background = "var(--gold)"; btnWith.style.color = "#070b19";
+        btnBefore.style.background = "transparent"; btnBefore.style.color = "var(--muted)";
         document.getElementById("compareCard").innerHTML = `
           <div style="font-family:var(--mono);font-size:28px;font-weight:700;color:var(--green);margin-bottom:8px;">7:15 PM</div>
           <p style="color:var(--muted);margin-bottom:10px;">Home on time with every payment, balance, and schedule clear on your phone.</p>
@@ -1001,16 +613,14 @@
     ];
 
     function renderFAQ() {
-      const box = document.getElementById("faqBox");
-      box.innerHTML = "";
+      const box = document.getElementById("faqBox"); box.innerHTML = "";
       FAQS.forEach(([q, a]) => {
         const item = document.createElement("div");
         item.style.cssText = "background:rgba(16,25,51,0.95);border:1px solid var(--border);border-radius:14px;padding:14px 16px;cursor:pointer;";
         item.innerHTML = `<div style="font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:12px;"><span>${q}</span><span style="color:var(--gold);font-family:var(--mono);">+</span></div><div class="faq-ans" style="display:none;margin-top:9px;color:var(--muted);font-size:13px;">${a}</div>`;
         item.onclick = () => {
           const ans = item.querySelector(".faq-ans");
-          const open = ans.style.display === "block";
-          ans.style.display = open ? "none" : "block";
+          ans.style.display = ans.style.display === "block" ? "none" : "block";
         };
         box.appendChild(item);
       });
@@ -1029,7 +639,7 @@
       const phone = document.getElementById("fPhone").value.trim() || "{number}";
       const text = `Hello Suraqon team,\nBusiness: ${biz}\nOwner: ${owner}\nField: ${field}\nCity: ${city}\nWhatsApp: ${phone}\nTerms: No new hardware, 50/30/20 milestones, 100% data ownership.`;
       document.getElementById("briefOutput").textContent = text;
-      document.getElementById("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(text);
+      document.getElementById("waBtn").href = "https://wa.me/923231224080?text=" + encodeURIComponent(text);
     }
 
     document.getElementById("copyBriefBtn").onclick = () => {
@@ -1039,11 +649,10 @@
       });
     };
 
-    renderPills();
-    renderSector();
-    renderCompare("before");
-    renderFAQ();
-    updateBrief();
+    renderPills(); renderSector(); renderCompare("before"); renderFAQ(); updateBrief();
   </script>
 </body>
 </html>
+
+            
+    
